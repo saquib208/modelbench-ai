@@ -6,6 +6,11 @@ resolution-markers = [
     "python_full_version < '3.15'",
 ]
 
+[manifest]
+members = [
+    "modelbench-ai",
+]
+
 [[package]]
 name = "alembic"
 version = "1.20.1"
@@ -706,7 +711,7 @@ wheels = [
 [[package]]
 name = "modelbench-ai"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "backend" }
 dependencies = [
     { name = "alembic" },
     { name = "asyncpg" },
