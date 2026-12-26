@@ -2,10 +2,13 @@
 
 from typing import Literal
 
-from fastapi import APIRouter
+import structlog
+from fastapi import APIRouter, Response
 from pydantic import BaseModel
 
-from modelbench.api.dependencies import SettingsDependency
+from modelbench.api.dependencies import DatabaseDependency, SettingsDependency
+
+logger = structlog.get_logger(__name__)
 
 router = APIRouter(tags=["system"])
 
@@ -21,7 +24,7 @@ class HealthResponse(BaseModel):
 class ReadinessResponse(BaseModel):
     """Response returned by the readiness endpoint."""
 
-    status: Literal["ready"] = "ready"
+    status: Literal["ready", "not_ready"]
     application: str
     version: str
     checks: dict[str, str]
@@ -35,15 +38,32 @@ async def health(settings: SettingsDependency) -> HealthResponse:
 
 
 @router.get("/ready", response_model=ReadinessResponse, summary="Readiness check")
-async def ready(settings: SettingsDependency) -> ReadinessResponse:
-    """Report application readiness.
+async def ready(
+    settings: SettingsDependency,
+    database: DatabaseDependency,
+    response: Response,
+) -> ReadinessResponse:
+    """Report application and database readiness.
 
-    Only the application process is checked in Phase 1. External dependencies
-    such as PostgreSQL and Redis will be added when those integrations exist.
+    Returns HTTP 503 with ``status: not_ready`` when the database cannot be
+    reached so orchestrators and load balancers stop routing traffic.
     """
 
+    try:
+        await database.ping()
+    except Exception:
+        logger.warning("readiness_check_failed", dependency="database", exc_info=True)
+        response.status_code = 503
+        return ReadinessResponse(
+            status="not_ready",
+            application=settings.app_name,
+            version=settings.app_version,
+            checks={"application": "ok", "database": "unavailable"},
+        )
+
     return ReadinessResponse(
+        status="ready",
         application=settings.app_name,
         version=settings.app_version,
-        checks={"application": "ok"},
+        checks={"application": "ok", "database": "ok"},
     )

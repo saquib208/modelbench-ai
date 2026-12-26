@@ -4,7 +4,7 @@ Root-level documentation for ModelBench AI.
 
 | Area | Location | Contents |
 | --- | --- | --- |
-| Architecture | [`architecture/`](architecture/) | Backend and frontend architecture, module boundaries, request flow |
+| Architecture | [`architecture/`](architecture/) | Backend, database and frontend architecture, module boundaries, request flow |
 | Development | [`development/`](development/) | Local setup, commands, testing and quality workflows |
 | Decisions | [`decisions/`](decisions/) | Architecture Decision Records (ADRs) |
 

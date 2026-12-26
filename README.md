@@ -2,7 +2,7 @@
 
 ModelBench AI is an open-source AI Quality Engineering platform for testing, evaluating, benchmarking, comparing, and monitoring foundation models, RAG pipelines, agents, and complete AI applications.
 
-This repository is delivered in phases as defined in [`spec.md`](spec.md). **Phase 1 — Project Foundation** is implemented; later phases have not been started.
+This repository is delivered incrementally as defined in [`spec.md`](spec.md). Implemented so far: **Step 1 — Project Foundation** and **Step 2 — Database Foundation** (PostgreSQL connection, SQLAlchemy models, Alembic migrations, repository pattern). Next: **Step 3 — Provider Engine**.
 
 ## Repository layout
 
@@ -12,7 +12,12 @@ ModelBench AI is a monorepo with three separated areas — backend, frontend and
 modelbench-ai/
 ├── backend/                     # Python 3.12 / FastAPI backend (uv workspace member)
 │   ├── src/modelbench/          # Application package (modular monolith)
-│   ├── tests/                   # Pytest suite (unit/, api/; future integration/, providers/, evaluators/, security/)
+│   │   ├── api/                 # Versioned routers and FastAPI dependencies
+│   │   ├── core/                # Logging, exceptions, middleware
+│   │   └── database/            # Async engine, SQLAlchemy models, BaseRepository
+│   ├── alembic/                 # Async migration environment + 0001_initial_schema
+│   ├── alembic.ini
+│   ├── tests/                   # Pytest suite: unit/, api/, integration/
 │   ├── .env.example             # Environment template (placeholders only)
 │   ├── pyproject.toml           # Single owner of backend dependencies and tool config
 │   └── README.md                # Backend setup, API, configuration and quality guide
@@ -27,7 +32,7 @@ modelbench-ai/
 │   ├── reference-screens/       # Screen references (dashboard, models, applications, ...)
 │   └── assets/                  # Logos, icons, illustrations
 ├── docs/                        # Root-level documentation
-│   ├── architecture/            # backend.md, frontend.md
+│   ├── architecture/            # backend.md, database.md, frontend.md
 │   ├── development/             # local-development.md
 │   └── decisions/               # Architecture Decision Records (0001-...)
 ├── spec.md                      # Product and technical specification (source of truth)
@@ -38,7 +43,7 @@ modelbench-ai/
 └── .venv/                       # Shared root virtual environment (created by uv, git-ignored)
 ```
 
-No future-domain backend packages (providers, datasets, evaluators, etc.) have been scaffolded: they are added when real implementations begin.
+Only implemented backend packages exist (`api/`, `core/`, `database/`). Provider, dataset, benchmark and evaluation packages are added in their own steps.
 
 ## Architecture summary
 
@@ -46,16 +51,20 @@ No future-domain backend packages (providers, datasets, evaluators, etc.) have b
 
 A single FastAPI **modular monolith** with clear module boundaries under `backend/src/modelbench/`:
 
-- `api/` — versioned HTTP routers (`api/v1/health.py`), shared dependencies (`api/dependencies.py`). Route handlers stay thin and delegate settings resolution to FastAPI dependency injection.
+- `api/` — versioned HTTP routers (`api/v1/health.py`), shared dependencies (`api/dependencies.py`). Route handlers stay thin and receive settings and database handles via FastAPI dependency injection.
 - `core/` — cross-cutting infrastructure: structured logging, exception handling and error envelope, request correlation middleware.
-- `main.py` — composition root; `create_app(settings)` builds an isolated app for tests and exposes the module-level `app` for Uvicorn.
+- `database/` — async SQLAlchemy engine and session unit-of-work (`connection.py`), declarative base and mixins (`base.py`), generic `BaseRepository` (`repository.py`), and ORM models under `database/models/`.
+- `alembic/` — async migration environment; revision `0001_initial_schema` creates the core schema.
+- `main.py` — composition root; `create_app(settings, database=...)` builds an isolated app for tests, wires the database lifespan, and exposes the module-level `app` for Uvicorn.
 - `config.py` — Pydantic Settings validated from `MODELBENCH_*` environment variables and `backend/.env`.
 
-Planned domains (not yet implemented): `database/`, `providers/`, `integrations/`, `datasets/`, `test_suites/`, `evaluators/`, `benchmarks/`, `executions/`, `experiments/`, `orchestration/`, `reporting/`, `workers/`.
+Current schema tables: `models`, `datasets`, `dataset_versions`, `test_cases`, `experiments`, `experiment_targets`, `executions`. `GET /api/v1/ready` checks PostgreSQL connectivity and returns `503` when unavailable.
+
+Planned domains (not yet implemented): `providers/`, `integrations/`, `test_suites/`, `evaluators/`, `benchmarks/`, `executions/`, `experiments/`, `orchestration/`, `reporting/`, `workers/`.
 
 Architectural rules: business logic stays out of route handlers; Pydantic schemas define API contracts; model providers are kept separate from application integrations; evaluators remain independent and composable; benchmark execution is separate from evaluation; no Redis/Celery/distributed infrastructure is introduced before it is needed.
 
-See [`docs/architecture/backend.md`](docs/architecture/backend.md) and [`backend/README.md`](backend/README.md).
+See [`docs/architecture/backend.md`](docs/architecture/backend.md), [`docs/architecture/database.md`](docs/architecture/database.md) and [`backend/README.md`](backend/README.md).
 
 ### Frontend
 
@@ -74,6 +83,7 @@ Design artifacts are kept separate from application code: design-system referenc
 ### Documentation
 
 - [`docs/architecture/backend.md`](docs/architecture/backend.md) — backend runtime, logging, errors, testing, growth plan
+- [`docs/architecture/database.md`](docs/architecture/database.md) — database connection, schema, repositories and migrations
 - [`docs/architecture/frontend.md`](docs/architecture/frontend.md) — frontend structure and rules
 - [`docs/development/local-development.md`](docs/development/local-development.md) — setup, commands, testing, dependency workflow
 - [`docs/decisions/`](docs/decisions/) — Architecture Decision Records (ADR 0001: monorepo layout and dependency ownership)
@@ -85,26 +95,36 @@ Design artifacts are kept separate from application code: design-system referenc
 - **uv workspace:** root `pyproject.toml` contains only `[tool.uv.workspace] members = ["backend"]`. This keeps one workspace lockfile (`uv.lock`) and one shared environment (root `.venv/`) while preserving backend ownership of dependencies. Do not add a second `backend/uv.lock` or `backend/.venv`.
 - **Python version:** pinned to 3.12 in `.python-version`.
 - **Frontend dependencies:** owned by `frontend/package.json` with the committed `frontend/package-lock.json`.
-- **Dependencies already installed** (Phase 1): FastAPI, Uvicorn, Pydantic, pydantic-settings, HTTPX, SQLAlchemy 2.x, Alembic, asyncpg, Structlog, python-dotenv; dev: pytest, pytest-asyncio, pytest-cov, Ruff, Mypy. LangChain Core and LangGraph are planned for their orchestration phase and are intentionally not installed yet.
+- **Dependencies already installed:** FastAPI, Uvicorn, Pydantic, pydantic-settings, HTTPX, SQLAlchemy 2.x with asyncio support (`greenlet`), Alembic, asyncpg, Structlog, python-dotenv; dev: pytest, pytest-asyncio, pytest-cov, Ruff, Mypy and `aiosqlite` (test-only database driver). LangChain Core and LangGraph are planned for their orchestration phase and are intentionally not installed yet.
 
 See [`docs/decisions/0001-monorepo-structure-and-dependency-management.md`](docs/decisions/0001-monorepo-structure-and-dependency-management.md).
 
 ## Quick start — backend
 
-Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/). PostgreSQL is optional in Phase 1.
+Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/), and a PostgreSQL server for readiness/database operations. Start one locally with Docker:
+
+```bash
+docker run -d --name modelbench-postgres \
+  -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=modelbench \
+  -p 5432:5432 postgres:16-alpine
+```
+
+Then configure `backend/.env` with
+`MODELBENCH_DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/modelbench`.
 
 ```bash
 cd backend
 cp .env.example .env
 uv sync
+uv run alembic upgrade head
 uv run uvicorn modelbench.main:app --reload
 ```
 
 Open:
 
 - Swagger UI: <http://127.0.0.1:8000/docs>
-- Health: <http://127.0.0.1:8000/api/v1/health>
-- Readiness: <http://127.0.0.1:8000/api/v1/ready>
+- Health: <http://127.0.0.1:8000/api/v1/health> (pure liveness)
+- Readiness: <http://127.0.0.1:8000/api/v1/ready> (application + PostgreSQL; `503` if the database is unreachable)
 
 ## Quick start — frontend
 
@@ -126,12 +146,16 @@ Run from `backend/`:
 uv run pytest                    # full suite, coverage threshold 90%
 uv run pytest tests/api/ -v      # API tests
 uv run pytest tests/unit/        # unit tests
+uv run pytest tests/integration/ -v  # database, repository and Alembic migration tests
+uv run alembic check             # ORM metadata vs migration state (needs PostgreSQL)
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy
 ```
 
-Test layout: `backend/tests/unit/` (configuration, logging), `backend/tests/api/` (health, errors, middleware). Future phases add sibling directories (`integration/`, `providers/`, `evaluators/`, `security/`) with real tests.
+Test layout: `backend/tests/unit/` (configuration, logging), `backend/tests/api/` (health, errors, middleware), `backend/tests/integration/` (sessions, transactions, repositories, Alembic upgrade/downgrade and PostgreSQL offline SQL). The automated suite uses SQLite (in-memory/temp files) and needs no PostgreSQL server.
+
+Migration commands (from `backend/`): `uv run alembic upgrade head`, `uv run alembic current`, `uv run alembic downgrade -1`, `uv run alembic revision --autogenerate -m "message"`. The URL comes from `backend/.env` / `MODELBENCH_DATABASE_URL`, or `-x url=...`.
 
 ## Frontend checks
 
@@ -142,19 +166,14 @@ npm run build
 npm run typecheck
 ```
 
-## Phase status
+## Development sequence and phase status
 
-| Phase | Scope | Status |
+| Step | Scope | Status |
 | --- | --- | --- |
-| 1 | Project foundation, FastAPI app, settings, logging, health/readiness, tests, tooling | Implemented |
-| 2 | Provider engine | Not started |
-| 3 | Dataset management | Not started |
-| 4 | Benchmark runner | Not started |
-| 5 | Evaluation engine | Not started |
-| 6 | LangGraph orchestration | Not started |
-| 7 | External integrations | Not started |
-| 8 | Advanced test suites | Not started |
-| 9 | Dashboard | Not started |
-| 10 | Deployment and CI/CD | Not started |
+| 1 | Project foundation: FastAPI app, settings, logging, health, tests, tooling | Implemented |
+| 2 | Database foundation: PostgreSQL connection, SQLAlchemy models, Alembic migrations, repository pattern | Implemented |
+| 3 | Provider engine: interface, registry, Ollama integration, connection testing | Next — not started |
+| 4 | Dataset management: JSON/JSONL/CSV import, validation, dataset versioning | Planned |
+| 5 | Benchmark execution engine: run datasets across multiple models and persist results | Planned |
 
-Phase 2 requires explicit approval before work begins.
+Further spec phases (evaluation engine, LangGraph orchestration, external integrations, advanced test suites, dashboard, deployment/CI) remain planned and are not started.

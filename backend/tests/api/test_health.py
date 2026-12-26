@@ -26,14 +26,37 @@ async def test_ready_returns_http_200(client: httpx.AsyncClient) -> None:
     assert response.status_code == 200
 
 
-async def test_ready_reports_only_application_readiness(client: httpx.AsyncClient) -> None:
+async def test_ready_reports_application_and_database_readiness(
+    client: httpx.AsyncClient,
+) -> None:
     response = await client.get("/api/v1/ready")
 
     assert response.json() == {
         "status": "ready",
         "application": "ModelBench AI",
         "version": "0.1.0",
-        "checks": {"application": "ok"},
+        "checks": {"application": "ok", "database": "ok"},
+    }
+
+
+async def test_ready_returns_503_when_database_is_unavailable(
+    app: FastAPI,
+    client: httpx.AsyncClient,
+) -> None:
+    class _UnavailableDatabase:
+        async def ping(self) -> None:
+            raise ConnectionError("database down")
+
+    app.state.database = _UnavailableDatabase()
+
+    response = await client.get("/api/v1/ready")
+
+    assert response.status_code == 503
+    assert response.json() == {
+        "status": "not_ready",
+        "application": "ModelBench AI",
+        "version": "0.1.0",
+        "checks": {"application": "ok", "database": "unavailable"},
     }
 
 

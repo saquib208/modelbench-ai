@@ -1,19 +1,29 @@
-# Phase 1 Architecture — Project Foundation
+# Backend Architecture — Foundation and Database Layer
 
 ## Context
 
-ModelBench AI is planned as a modular monolith. Phase 1 establishes the backend runtime, configuration, observability, error contract, and test/quality tooling without introducing domain modules that belong to later phases. The roadmap in [`../../spec.md`](../../spec.md) remains the source of truth for future phases.
+ModelBench AI is a modular monolith delivered in ordered steps. Step 1 established
+the backend runtime, configuration, observability, error contract and
+test/quality tooling. Step 2 adds the database foundation: PostgreSQL async
+connectivity, SQLAlchemy models for the upcoming provider/dataset/benchmark
+steps, Alembic migrations and a repository base. Business domains are added in
+their own steps; the roadmap in [`../../spec.md`](../../spec.md) remains the
+source of truth.
 
-Repository-wide documentation lives under `docs/`; this file covers the backend. The frontend foundation is described in [`frontend.md`](frontend.md).
+Repository-wide documentation lives under `docs/`; this file covers the backend
+runtime. The database layer is described in [`database.md`](database.md), and
+the frontend foundation in [`frontend.md`](frontend.md).
 
 ## Runtime composition
 
 ```text
 Uvicorn
   └── modelbench.main:app
-        └── create_app(settings)
+        └── create_app(settings, database=None)
               ├── configure_logging(...)
-              ├── FastAPI(title, version, docs, ...)
+              ├── FastAPI(title, version, docs, lifespan=...)
+              ├── app.state.settings
+              ├── app.state.database       # Database(settings.database_url) unless injected
               ├── RequestLoggingMiddleware
               ├── CORSMiddleware
               ├── api_router  (prefix = settings.api_prefix)
@@ -25,7 +35,7 @@ Uvicorn
                     └── Exception
 ```
 
-`create_app` is the single composition root. It accepts an optional `Settings` instance so tests can build isolated applications with deterministic values. Importing `modelbench.main` also exposes `app = create_app()` for the Uvicorn CLI.
+`create_app` is the single composition root. It accepts an optional `Settings` instance and an optional `Database` so tests can build isolated applications with deterministic values and an in-memory SQLite database. Production constructs `Database(settings.database_url)` (PostgreSQL + asyncpg); the engine connects lazily, so importing or starting the app never requires a reachable database. Importing `modelbench.main` also exposes `app = create_app()` for the Uvicorn CLI. The FastAPI lifespan disposes the database engine on shutdown.
 
 ### Middleware order
 
@@ -50,7 +60,7 @@ Keeping CORS outside request logging ensures CORS headers are present on normal,
 Validation rules:
 
 - `api_prefix` is normalized to one leading slash with no trailing slash and must contain a path (for example `/api/v1`).
-- `database_url` is parsed with SQLAlchemy's `make_url` and must resolve to the PostgreSQL backend. Phase 1 performs no connection or engine creation.
+- `database_url` is parsed with SQLAlchemy's `make_url` and must resolve to the PostgreSQL backend. `create_app` uses it to construct the async engine; tests bypass this validator only for their injected SQLite test database.
 - CORS origins must be explicit HTTP(S) origins without userinfo, paths, queries, fragments, or wildcards. A browser origin is normalized without a trailing slash.
 - Log levels are trimmed and uppercased before literal validation.
 
@@ -105,23 +115,25 @@ Handlers registered for a specific exception type receive that type from Starlet
 | Endpoint | Semantics |
 | --- | --- |
 | `GET /api/v1/health` | Liveness. Returns `status: "healthy"`, application name, and version. Does not touch external services. |
-| `GET /api/v1/ready` | Readiness. Returns `status: "ready"`, application name, version, and `checks: {"application": "ok"}`. It intentionally makes no claim about PostgreSQL, Redis, or other dependencies because those integrations do not exist in Phase 1. |
+| `GET /api/v1/ready` | Readiness. Pings PostgreSQL with `SELECT 1`. Returns HTTP 200 with `status: "ready"` and `checks: {"application": "ok", "database": "ok"}` when reachable, or HTTP 503 with `status: "not_ready"` and `"database": "unavailable"` when not. Failures are logged as warnings without connection details or credentials. |
 
-Both endpoints receive application metadata through FastAPI dependency injection: `SettingsDependency` in `src/modelbench/api/dependencies.py` depends on `get_app_settings(request)`, which returns `request.app.state.settings`. Injecting settings keeps route handlers thin and lets tests override dependencies when needed.
+Both endpoints receive dependencies through FastAPI dependency injection: `SettingsDependency` and `DatabaseDependency` in `src/modelbench/api/dependencies.py` resolve `request.app.state.settings` and `request.app.state.database`. Injecting them keeps route handlers thin and lets tests override dependencies when needed.
 
 ## Dependencies and boundaries
 
-Runtime dependencies installed in Phase 1: FastAPI, Uvicorn, Pydantic, Pydantic Settings, HTTPX, SQLAlchemy 2.x, Alembic, asyncpg, Structlog, and python-dotenv. Development dependencies: pytest, pytest-asyncio, pytest-cov, Ruff, and Mypy.
+Runtime dependencies: FastAPI, Uvicorn, Pydantic, Pydantic Settings, HTTPX, SQLAlchemy 2.x with asyncio extras (installs `greenlet`), Alembic, asyncpg, Structlog, and python-dotenv. Development dependencies: pytest, pytest-asyncio, pytest-cov, Ruff, Mypy, and `aiosqlite` (test-only SQLite driver so database code can be tested without PostgreSQL).
 
-SQLAlchemy, Alembic, and asyncpg are present because the target stack requires PostgreSQL-compatible configuration, but Phase 1 does not create ORM models, migration files, sessions, or engines. HTTPX is used by the API test suite with ASGI transport; it is also the intended HTTP client for later provider/integration phases.
+HTTPX is used by the API test suite with ASGI transport; it is also the intended HTTP client for the provider/integration steps.
 
-The repository layout reserves `frontend/` for the Next.js application and `design/` for design-system and screen artifacts. Neither contains application code in Phase 1.
+The repository layout includes `frontend/` (Next.js foundation) and `design/` (design-system and reference artifacts); product UI is implemented later.
 
 ## Planned growth
 
 Future phases should extend the existing composition root and modular layout:
 
-- Add domain packages under `src/modelbench/` as their phases begin (`providers/`, `integrations/`, `datasets/`, `test_suites/`, `benchmarks/`, `evaluators/`, `executions/`, `experiments/`, `orchestration/`, `reporting/`, `database/`, `workers/`). Do not add empty placeholder packages before they contain real functionality.
+- Add domain packages under `src/modelbench/` as their steps begin (`providers/`, `datasets/`, `experiments/`, `executions/`, then `integrations/`, `test_suites/`, `benchmarks/`, `evaluators/`, `orchestration/`, `reporting/`, `workers/`). Do not add empty placeholder packages before they contain real functionality.
+- Extend the repository pattern: add concrete `BaseRepository` subclasses in each domain package and keep transaction boundaries in services via `Database.session()`.
+- Add new schema changes as Alembic revisions; never edit an applied revision.
 - Keep model providers (Ollama, OpenAI, NVIDIA, Anthropic, Gemini, OpenAI-compatible endpoints) separate from application integrations (REST APIs, OpenAI-compatible applications, FastAPI apps, LangChain/LangGraph apps, custom SDKs).
 - Keep route handlers thin: validate input with Pydantic schemas, resolve services through FastAPI dependencies, and keep domain logic in service modules outside `api/`.
 - Add versioned routers under `src/modelbench/api/v1/` and include them from `api/router.py`.
@@ -132,6 +144,6 @@ Future phases should extend the existing composition root and modular layout:
 
 ## Testing and quality gates
 
-- **Tests:** pytest with pytest-asyncio auto mode. Tests are organized under `backend/tests/unit/` (configuration, logging) and `backend/tests/api/` (health, error handling, middleware); future integration, provider, evaluator and security suites will add sibling directories as those phases are implemented. HTTPX `ASGITransport` is used for API tests; coverage measures branches over `modelbench` with a minimum of 90%.
+- **Tests:** pytest with pytest-asyncio auto mode. Tests are organized under `backend/tests/unit/` (configuration, logging), `backend/tests/api/` (health/readiness, error handling, middleware) and `backend/tests/integration/` (database sessions, repositories, Alembic migrations); later steps add provider, evaluator and security suites. HTTPX `ASGITransport` is used for API tests; API and repository tests run against an injected in-memory SQLite database. Coverage measures branches over `modelbench` with a minimum of 90%.
 - **Linting/formatting:** Ruff targeting Python 3.12 with a 100-character line length.
 - **Typing:** Mypy strict mode over `src/` and `tests/`, with the Pydantic plugin enabled.

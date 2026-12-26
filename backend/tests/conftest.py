@@ -5,6 +5,7 @@ import pytest
 from fastapi import FastAPI
 
 from modelbench.config import Environment, Settings
+from modelbench.database.connection import Database
 from modelbench.main import create_app
 
 
@@ -25,8 +26,21 @@ def test_settings() -> Settings:
 
 
 @pytest.fixture
-def app(test_settings: Settings) -> FastAPI:
-    return create_app(test_settings)
+async def database() -> AsyncIterator[Database]:
+    """Isolated in-memory SQLite database for repository and API tests."""
+
+    test_database = Database("sqlite+aiosqlite://")
+    await test_database.create_all()
+    try:
+        yield test_database
+    finally:
+        await test_database.drop_all()
+        await test_database.dispose()
+
+
+@pytest.fixture
+def app(test_settings: Settings, database: Database) -> FastAPI:
+    return create_app(test_settings, database=database)
 
 
 @pytest.fixture
