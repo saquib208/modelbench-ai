@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tooling caches and reports
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# Node.js / Next.js (reserved for the frontend phase)
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+
+# IDEs and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Logs
+*.log
