@@ -2,7 +2,7 @@
 
 ## Context
 
-ModelBench AI is planned as a modular monolith. Phase 1 establishes the backend runtime, configuration, observability, error contract, and test/quality tooling without introducing domain modules that belong to later phases. The roadmap in [`../../spec.md`](../../spec.md) remains the source of truth for future phases.
+ModelBench AI is planned as a modular monolith. Phase 1 establishes the backend runtime, configuration, observability, error contract, and test/quality tooling without introducing domain modules that belong to later phases. The roadmap in [`../spec.md`](../spec.md) remains the source of truth for future phases.
 
 ## Runtime composition
 
