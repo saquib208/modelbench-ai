@@ -1,6 +1,7 @@
-# Python
+# Python bytecode and packaging
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
 .eggs/
 build/
@@ -19,28 +20,35 @@ ENV/
 *.pem
 *.key
 
-# Tooling caches and reports
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+# Coverage, test, lint and type-check caches
 .coverage
 .coverage.*
 coverage.xml
 htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
 .tox/
 .nox/
 
-# Node.js / Next.js (reserved for the frontend phase)
+# Node.js / Next.js
 node_modules/
 .next/
 out/
 .turbo/
 *.tsbuildinfo
-
-# IDEs and operating systems
-.idea/
-.vscode/
-.DS_Store
+next-env.d.ts
 
 # Logs
 *.log
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db

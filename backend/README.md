@@ -74,14 +74,15 @@ Example readiness response:
 uv run pytest
 ```
 
-The pytest configuration in `pyproject.toml` discovers tests under `tests/`, enables pytest-asyncio auto mode, measures branch coverage for `modelbench`, and enforces a minimum coverage of 90%. API tests use HTTPX with ASGI transport, so no network socket is required.
+The pytest configuration in `pyproject.toml` discovers tests under `tests/`, enables pytest-asyncio auto mode, measures branch coverage for `modelbench`, and enforces a minimum coverage of 90%. Tests are grouped by type: `tests/unit/` for pure unit tests and `tests/api/` for ASGI API tests. API tests use HTTPX with ASGI transport, so no network socket is required.
 
 Useful variants:
 
 ```bash
-uv run pytest -q                  # concise test run
-uv run pytest tests/test_health.py -v
-uv run pytest --no-cov             # skip coverage reporting for a quick local loop
+uv run pytest -q                          # concise test run
+uv run pytest tests/api/test_health.py -v
+uv run pytest tests/unit/                 # unit tests only
+uv run pytest --no-cov                    # skip coverage reporting for a quick local loop
 ```
 
 Coverage includes settings validation, application metadata, health and readiness responses, structured logging, request correlation, CORS, and global error handling.
@@ -167,7 +168,7 @@ Implemented handlers cover:
 
 ```text
 modelbench-ai/
-├── pyproject.toml               # uv workspace root
+├── pyproject.toml               # uv workspace root (members = ["backend"])
 ├── uv.lock                      # Workspace lockfile
 ├── .python-version              # Python 3.12 pin
 ├── .venv/                       # Shared root virtual environment (git-ignored)
@@ -178,6 +179,7 @@ modelbench-ai/
 │   │       ├── main.py              # App factory and module-level app instance
 │   │       ├── config.py            # Pydantic Settings and validators
 │   │       ├── api/
+│   │       │   ├── dependencies.py  # Shared FastAPI dependencies (app settings)
 │   │       │   ├── router.py        # Top-level API router
 │   │       │   └── v1/
 │   │       │       └── health.py    # Health and readiness endpoints
@@ -185,27 +187,38 @@ modelbench-ai/
 │   │           ├── exceptions.py    # AppError and global exception handlers
 │   │           ├── logging.py       # Structlog configuration
 │   │           └── middleware.py    # Request ID and structured access logging
-│   ├── tests/                       # Pytest suite (health, config, errors, logging, middleware)
-│   ├── docs/
-│   │   └── architecture.md          # Phase 1 architecture notes
+│   ├── tests/
+│   │   ├── conftest.py              # Shared fixtures
+│   │   ├── unit/                    # Configuration and logging unit tests
+│   │   └── api/                     # Health, error and middleware API tests
 │   ├── .env.example
 │   ├── pyproject.toml               # Backend dependencies and tool configuration
 │   └── README.md
-├── frontend/                    # Reserved for the Next.js frontend (Phase 9)
-├── design/                      # Reserved for design artifacts
+├── frontend/                    # Next.js + TypeScript + Tailwind foundation
+├── design/                      # Design references (design-system, reference-screens, assets)
+├── docs/                        # Root documentation
+│   ├── architecture/            # Backend and frontend architecture
+│   ├── development/             # Local development, testing and commands
+│   └── decisions/               # Architecture Decision Records
 └── spec.md                      # Product and technical specification
 ```
+
+`backend/pyproject.toml` is the single owner of Python dependencies. The root
+`pyproject.toml` only declares the uv workspace so `uv sync` from `backend/`
+uses the shared root `.venv/` and root `uv.lock`. See
+[`../docs/decisions/0001-monorepo-structure-and-dependency-management.md`](../docs/decisions/0001-monorepo-structure-and-dependency-management.md).
 
 ## Architecture notes
 
 - **Modular monolith:** a single FastAPI application with clear module boundaries under `modelbench`. Future domains (providers, datasets, benchmarks, evaluators, executions, reporting) will be added under `src/modelbench/` as their phases begin; no empty placeholder modules were created.
 - **Application factory:** `create_app(settings: Settings | None = None) -> FastAPI` in `modelbench.main` allows tests to inject deterministic settings. The module-level `app` is what Uvicorn imports.
 - **Settings isolation:** `Settings` reads `backend/.env` and `MODELBENCH_*` environment variables. `get_settings()` returns a cached instance for normal startup.
+- **Dependency injection:** API routes receive settings through `SettingsDependency` (`api/dependencies.py`), keeping handlers thin and testable.
 - **Readiness honesty:** the readiness response shows only the application check that actually exists in Phase 1.
 - **PostgreSQL-forward configuration:** SQLAlchemy 2.x, Alembic, and asyncpg are installed and the database URL is validated, but no ORM models, migrations, sessions, or database connections are implemented yet.
 - **Testability:** API tests use HTTPX ASGI transport and dependency-free settings overrides, keeping the suite fast and deterministic.
 
-See [`docs/architecture.md`](docs/architecture.md) for request flow, logging, error handling, and extension guidance.
+See [`../docs/architecture/backend.md`](../docs/architecture/backend.md) for request flow, logging, error handling, and extension guidance.
 
 ## Phase 1 scope boundaries
 

@@ -4,6 +4,8 @@
 
 ModelBench AI is planned as a modular monolith. Phase 1 establishes the backend runtime, configuration, observability, error contract, and test/quality tooling without introducing domain modules that belong to later phases. The roadmap in [`../../spec.md`](../../spec.md) remains the source of truth for future phases.
 
+Repository-wide documentation lives under `docs/`; this file covers the backend. The frontend foundation is described in [`frontend.md`](frontend.md).
+
 ## Runtime composition
 
 ```text
@@ -105,7 +107,7 @@ Handlers registered for a specific exception type receive that type from Starlet
 | `GET /api/v1/health` | Liveness. Returns `status: "healthy"`, application name, and version. Does not touch external services. |
 | `GET /api/v1/ready` | Readiness. Returns `status: "ready"`, application name, version, and `checks: {"application": "ok"}`. It intentionally makes no claim about PostgreSQL, Redis, or other dependencies because those integrations do not exist in Phase 1. |
 
-Both endpoints read application metadata from `request.app.state.settings`, so injected settings flow consistently into responses and OpenAPI metadata.
+Both endpoints receive application metadata through FastAPI dependency injection: `SettingsDependency` in `src/modelbench/api/dependencies.py` depends on `get_app_settings(request)`, which returns `request.app.state.settings`. Injecting settings keeps route handlers thin and lets tests override dependencies when needed.
 
 ## Dependencies and boundaries
 
@@ -119,7 +121,9 @@ The repository layout reserves `frontend/` for the Next.js application and `desi
 
 Future phases should extend the existing composition root and modular layout:
 
-- Add domain packages under `src/modelbench/` as their phases begin (`providers/`, `datasets/`, `benchmarks/`, `evaluators/`, `database/`, and so on).
+- Add domain packages under `src/modelbench/` as their phases begin (`providers/`, `integrations/`, `datasets/`, `test_suites/`, `benchmarks/`, `evaluators/`, `executions/`, `experiments/`, `orchestration/`, `reporting/`, `database/`, `workers/`). Do not add empty placeholder packages before they contain real functionality.
+- Keep model providers (Ollama, OpenAI, NVIDIA, Anthropic, Gemini, OpenAI-compatible endpoints) separate from application integrations (REST APIs, OpenAI-compatible applications, FastAPI apps, LangChain/LangGraph apps, custom SDKs).
+- Keep route handlers thin: validate input with Pydantic schemas, resolve services through FastAPI dependencies, and keep domain logic in service modules outside `api/`.
 - Add versioned routers under `src/modelbench/api/v1/` and include them from `api/router.py`.
 - Introduce real dependency checks on `/ready` only when the corresponding clients are wired and verifiable.
 - Raise domain errors as `AppError` or subclasses so they use the established error envelope.
@@ -128,6 +132,6 @@ Future phases should extend the existing composition root and modular layout:
 
 ## Testing and quality gates
 
-- **Tests:** pytest with pytest-asyncio auto mode; HTTPX `ASGITransport` for API tests; coverage with branch measurement over `modelbench`, minimum 90%.
+- **Tests:** pytest with pytest-asyncio auto mode. Tests are organized under `backend/tests/unit/` (configuration, logging) and `backend/tests/api/` (health, error handling, middleware); future integration, provider, evaluator and security suites will add sibling directories as those phases are implemented. HTTPX `ASGITransport` is used for API tests; coverage measures branches over `modelbench` with a minimum of 90%.
 - **Linting/formatting:** Ruff targeting Python 3.12 with a 100-character line length.
 - **Typing:** Mypy strict mode over `src/` and `tests/`, with the Pydantic plugin enabled.
