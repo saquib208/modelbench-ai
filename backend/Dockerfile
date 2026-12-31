@@ -32,7 +32,7 @@ WORKDIR /app/backend
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD curl -fsS "http://127.0.0.1:${PORT:-8000}/api/v1/health" || exit 1
+  CMD ["sh", "-c", "curl -fsS \"http://127.0.0.1:${PORT:-8000}/api/v1/health\" || exit 1"]
 
 # Run idempotent migrations on boot so free single-instance hosts (Render) and
 # Compose both start with the current schema; honour the host-assigned PORT.

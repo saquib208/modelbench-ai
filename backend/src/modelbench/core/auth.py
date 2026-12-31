@@ -59,7 +59,8 @@ class Principal:
 def _public_path(path: str, api_prefix: str) -> bool:
     normalized = path.rstrip("/") or "/"
     prefix = api_prefix.rstrip("/")
-    return normalized in {f"{prefix}{suffix}" for suffix in PUBLIC_PATH_SUFFIXES}
+    prefixed = {f"{prefix}{suffix}" for suffix in PUBLIC_PATH_SUFFIXES}
+    return normalized in prefixed or normalized in PUBLIC_PATH_SUFFIXES
 
 
 def _provided_token(request: Request) -> str | None:

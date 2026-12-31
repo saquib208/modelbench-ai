@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from modelbench.api.router import api_router
+from modelbench.api.v1.health import router as health_router
 from modelbench.auth.service import seed_bootstrap_admin, seed_demo_viewer
 from modelbench.config import Settings, get_settings
 from modelbench.core.exceptions import (
@@ -112,6 +113,8 @@ def create_app(
         allow_headers=["*"],
     )
     app.include_router(api_router, prefix=resolved_settings.api_prefix)
+    # Root aliases for platform health probes (Render, uptime monitors, load balancers).
+    app.include_router(health_router)
     app.add_exception_handler(AppError, app_error_handler)
     app.add_exception_handler(ProviderError, provider_error_handler)
     app.add_exception_handler(StarletteHTTPException, http_exception_handler)
