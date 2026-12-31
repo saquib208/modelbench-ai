@@ -1031,7 +1031,7 @@ export function LandingScreen() {
                 Sign in
               </Link>
             )}
-            <span>© 2026 ModelBench AI</span>
+            <span>© 2027 ModelBench AI</span>
           </div>
         </div>
       </footer>
