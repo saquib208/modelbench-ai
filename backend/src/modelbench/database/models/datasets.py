@@ -32,6 +32,9 @@ class Dataset(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    category: Mapped[str] = mapped_column(String(64), default="General", nullable=False)
+    owner: Mapped[str] = mapped_column(String(120), default="Workspace", nullable=False)
+    tags: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
 
     versions: Mapped[list["DatasetVersion"]] = relationship(
         back_populates="dataset",
@@ -58,6 +61,8 @@ class DatasetVersion(UUIDPrimaryKeyMixin, Base):
         nullable=False,
     )
     version: Mapped[int] = mapped_column(Integer, nullable=False)
+    version_label: Mapped[str] = mapped_column(String(32), default="v1.0", nullable=False)
+    change_summary: Mapped[str] = mapped_column(String(255), default="", nullable=False)
     content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     source_format: Mapped[str] = mapped_column(String(16), default="json", nullable=False)
     immutable: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

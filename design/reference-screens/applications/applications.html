@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications — ModelBench AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#166534',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#14532D',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#DCFCE7',
+        'on-primary-tint': '#14532D',
+        'primary-soft': '#F0FDF4',
+        'warm-red': '#DC5A4A',
+        'secondary': '#4A7C59',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCFCE7',
+        'on-secondary-container': '#14532D',
+        'tertiary': '#252B28',
+        'on-tertiary': '#FFFFFF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'background': '#F5F6F4',
+        'on-background': '#252B28',
+        'surface': '#F5F6F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F2EF',
+        'surface-container': '#E3E7E3',
+        'surface-container-high': '#D5DBD5',
+        'on-surface': '#252B28',
+        'on-surface-variant': '#626C65',
+        'outline': '#69736C',
+        'outline-variant': '#E3E7E3',
+        'inverse-surface': '#252B28',
+        'inverse-on-surface': '#F5F6F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2" width="5" height="5" rx="1" fill="#FFFFFF"></rect>
+              <rect x="9" y="2" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.6"></rect>
+              <rect x="2" y="9" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.6"></rect>
+              <rect x="9" y="9" width="5" height="5" rx="1" fill="#FFFFFF"></rect>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">ModelBench AI</span>
+        </div>
+
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Primary Navigation">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Workspace</span>
+            <a href="../overview/Overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="body-md">Overview</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Testing</span>
+            <a href="../models/Models.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span data-design-text-token="body-md">Models</span>
+            </a>
+            <a href="../applications/Applications.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-primary-tint text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">api</span>
+              <span data-design-text-token="label-md">Applications</span>
+            </a>
+            <a href="../datasets/Datasets.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+              <span data-design-text-token="body-md">Datasets</span>
+            </a>
+            <a href="../test-suites/TestSuites.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+              <span data-design-text-token="body-md">Test Suites</span>
+            </a>
+            <a href="../benchmark-studio/BenchmarkStudio.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="body-md">Benchmark Studio</span>
+            </a>
+            <a href="../execution-details/ExecutionDetails.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="body-md">Executions</span>
+            </a>
+            <a href="../comparisons/Comparisons.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="body-md">Comparisons</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Evaluation</span>
+            <a href="../evaluators/Evaluators.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rule</span>
+              <span data-design-text-token="body-md">Evaluators</span>
+            </a>
+            <a href="../rag-testing/RagTesting.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_search</span>
+              <span data-design-text-token="body-md">RAG Testing</span>
+            </a>
+            <a href="../agent-testing/AgentTesting.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="body-md">Agent Testing</span>
+            </a>
+            <a href="../security-red-team/SecurityRedTeam.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="body-md">Security &amp; Red Team</span>
+            </a>
+            <a href="../performance-cost/PerformanceCost.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+              <span data-design-text-token="body-md">Performance &amp; Cost</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Quality Management</span>
+            <a href="../regression-gates/RegressionGates.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-md">Regression &amp; Release Gates</span>
+            </a>
+            <a href="../human-review/HumanReview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+              <span data-design-text-token="body-md">Human Review</span>
+            </a>
+            <a href="../reports/Reports.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span>
+              <span data-design-text-token="body-md">Reports</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Administration</span>
+            <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="body-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-surface">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.14.0-ent</span>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Healthy
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-md">
+            <span class="text-on-surface-variant" data-design-text-token="body-md">Testing</span>
+            <span class="text-on-surface-variant" aria-hidden="true">/</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Applications</span>
+          </nav>
+          <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Production AI Core</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">unfold_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-64 hidden md:block">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search models, suites, runs..." aria-label="Global search" class="w-full pl-9 pr-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded text-body-sm font-body text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <div class="w-7 h-7 rounded-full bg-primary-tint text-on-primary-tint flex items-center justify-center font-label text-label-md" aria-hidden="true">EV</div>
+            <div class="hidden lg:flex flex-col">
+              <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-md">Elena Vance</span>
+              <span class="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">Staff AI QA</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px]">
+        <!-- Page Title & Primary Action -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Applications</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Connect external AI applications, configure request/response schemas, and monitor endpoint health.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" onclick="focusConnectForm()" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded border border-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_link</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Connect Application</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md" aria-label="Application filters">
+          <div class="flex items-center gap-gutter-xs flex-wrap" role="tablist" aria-label="Integration type filter">
+            <button type="button" onclick="filterApps(&#39;all&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All (7)</button>
+            <button type="button" onclick="filterApps(&#39;REST API&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">REST API</button>
+            <button type="button" onclick="filterApps(&#39;OpenAI-compatible API&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">OpenAI-compatible</button>
+            <button type="button" onclick="filterApps(&#39;FastAPI&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">FastAPI</button>
+            <button type="button" onclick="filterApps(&#39;LangChain&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">LangChain</button>
+            <button type="button" onclick="filterApps(&#39;LangGraph&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">LangGraph</button>
+            <button type="button" onclick="filterApps(&#39;LangServe&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">LangServe</button>
+            <button type="button" onclick="filterApps(&#39;Custom SDK&#39;, this)" class="app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Custom SDK</button>
+          </div>
+
+          <div class="relative w-full lg:w-64">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">filter_list</span>
+            <input type="search" id="app-search" oninput="searchApps()" placeholder="Filter by app name or endpoint..." aria-label="Filter applications" class="w-full pl-9 pr-gutter-md py-gutter-xs bg-surface-container-lowest border border-outline-variant rounded text-body-sm font-body text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </section>
+
+        <!-- Main Grid: Registry Table (8 cols) + Connect Application Workflow (4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 8 cols: Applications Registry -->
+          <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden" aria-label="Connected Applications Registry">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant">
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Application</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Integration &amp; Framework</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Endpoint &amp; Auth</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status &amp; Health</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Last Run</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="apps-table-body" class="divide-y divide-outline-variant">
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="LangGraph" data-name="enterprise support rag v3">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Enterprise Support RAG v3</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Multi-hop policy &amp; SLA retrieval assistant</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">LangGraph</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">langgraph-0.2.38</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">https://rag.internal/v1/query</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bearer Token</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                          Healthy
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2m ago · 142ms</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_9f4a21c</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;Enterprise Support RAG v3&#39;,&#39;LangGraph&#39;,&#39;https://rag.internal/v1/query&#39;,&#39;Bearer Token&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;Enterprise Support RAG v3&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="FastAPI" data-name="finops invoice extractor">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">FinOps Invoice Extractor</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Structured JSON schema extraction pipeline</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">FastAPI</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">fastapi-0.115</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">https://finops.internal/extract</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">mTLS + API Key</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                          Healthy
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">8m ago · 98ms</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_8c12d04</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;FinOps Invoice Extractor&#39;,&#39;FastAPI&#39;,&#39;https://finops.internal/extract&#39;,&#39;API Key Header&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;FinOps Invoice Extractor&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="LangChain" data-name="legal contract reviewer">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Legal Contract Reviewer</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Clause risk classification &amp; redline chain</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">LangChain</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">langchain-0.3.1</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">https://legal-ai.internal/invoke</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">OAuth2 Client</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                          Degraded
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">19m ago · 1.4s</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_6b51f12</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;Legal Contract Reviewer&#39;,&#39;LangChain&#39;,&#39;https://legal-ai.internal/invoke&#39;,&#39;OAuth2 Client&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;Legal Contract Reviewer&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="OpenAI-compatible API" data-name="secops triage gateway">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">SecOps Triage Gateway</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">SOC alert enrichment &amp; incident routing</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">OpenAI-compatible</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">vllm-proxy</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">https://secops.internal/v1/chat</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bearer Token</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-error" aria-hidden="true"></span>
+                          Unreachable
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">42m ago · 503</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_7a09e88</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;SecOps Triage Gateway&#39;,&#39;OpenAI-compatible API&#39;,&#39;https://secops.internal/v1/chat&#39;,&#39;Bearer Token&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;SecOps Triage Gateway&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="LangServe" data-name="code review copilot">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Code Review Copilot</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PR diff analysis &amp; security lint suggestions</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">LangServe</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">langserve-0.3</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">https://devex.internal/review/run</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">API Key Header</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                          Healthy
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">5m ago · 215ms</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_5d44c19</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;Code Review Copilot&#39;,&#39;LangServe&#39;,&#39;https://devex.internal/review/run&#39;,&#39;API Key Header&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;Code Review Copilot&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="REST API" data-name="clinical summary service">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Clinical Summary Service</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">HIPAA-scoped discharge note synthesis</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">REST API</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">go-fiber-2.5</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">https://med.internal/v2/summarize</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">HMAC Signature</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                          Healthy
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">11m ago · 184ms</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_4a81b02</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;Clinical Summary Service&#39;,&#39;REST API&#39;,&#39;https://med.internal/v2/summarize&#39;,&#39;Bearer Token&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;Clinical Summary Service&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <tr class="app-row hover:bg-surface-container-low transition-colors duration-state-change" data-type="Custom SDK" data-name="autonomous procurement agent">
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Procurement Workflow Agent</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Vendor quote comparison &amp; PO routing</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Custom SDK</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">modelbench-py-1.8</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">grpc://agents.internal:8443</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">mTLS + Secret Ref</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top">
+                      <div class="flex flex-col gap-gutter-xs items-start">
+                        <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+                          <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                          Healthy
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4m ago · 310ms</span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md align-top font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">exec_3e19a77</td>
+                    <td class="px-gutter-md py-gutter-md align-top text-right">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" onclick="loadAppIntoForm(&#39;Procurement Workflow Agent&#39;,&#39;Custom SDK&#39;,&#39;grpc://agents.internal:8443&#39;,&#39;Bearer Token&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Edit</button>
+                        <button type="button" onclick="confirmDisconnect(&#39;Procurement Workflow Agent&#39;)" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-sm" data-design-text-token="label-sm">Disconnect</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 4 cols: Connect Application Workflow -->
+          <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-label="Connect Application Form">
+            <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-md">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Connect Application</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Configure endpoint, auth, payload mapping, and health-check probe.</p>
+            </div>
+
+            <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="app-name-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Application Name</label>
+                <input id="app-name-input" type="text" value="Enterprise Support RAG v3" class="px-gutter-md py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-body-md font-body text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="app-type-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Integration Type</label>
+                <select id="app-type-select" class="px-gutter-md py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-body-md font-body text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>LangGraph</option>
+                  <option>REST API</option>
+                  <option>OpenAI-compatible API</option>
+                  <option>FastAPI</option>
+                  <option>LangChain</option>
+                  <option>LangServe</option>
+                  <option>Custom SDK</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="app-url-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Base Endpoint URL</label>
+                <input id="app-url-input" type="url" value="https://rag.internal/v1/query" class="px-gutter-md py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-mono-sm font-mono text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="app-auth-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Authentication</label>
+                  <select id="app-auth-select" class="px-gutter-sm py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-body-sm font-body text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Bearer Token</option>
+                    <option>API Key Header</option>
+                    <option>OAuth2 Client</option>
+                    <option>mTLS + Secret</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="app-secret-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Secret Reference</label>
+                  <input id="app-secret-input" type="text" value="vault://prod/rag-v3-key" class="px-gutter-sm py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-mono-sm font-mono text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="app-mapping-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Request / Response Mapping (JSONPath)</label>
+                <textarea id="app-mapping-input" rows="3" class="px-gutter-md py-gutter-sm bg-surface-container-low border border-outline-variant rounded text-mono-sm font-mono text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">{&#34;input&#34;: &#34;$.messages[-1].content&#34;, &#34;output&#34;: &#34;$.answer&#34;, &#34;contexts&#34;: &#34;$.retrieved_chunks[*]&#34;}</textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="app-health-path" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Health-Check Path</label>
+                  <input id="app-health-path" type="text" value="/healthz" class="px-gutter-sm py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-mono-sm font-mono text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="app-health-interval" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Probe Interval</label>
+                  <select id="app-health-interval" class="px-gutter-sm py-gutter-sm bg-surface-container-lowest border border-outline-variant rounded text-body-sm font-body text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>Every 60s</option>
+                    <option>Every 5m</option>
+                    <option>Manual only</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Connection Test Result Banner -->
+              <div id="conn-status-success" class="p-gutter-sm rounded bg-success-container border border-outline-variant flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-on-success-container shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Connection Verified · 200 OK (142 ms)</span>
+                  <span class="font-body text-body-sm text-on-success-container" data-design-text-token="body-sm">Schema mapping validated against 1 sample payload.</span>
+                </div>
+              </div>
+
+              <div id="conn-status-error" hidden class="p-gutter-sm rounded bg-error-container border border-outline-variant flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-on-error-container shrink-0" aria-hidden="true">error</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-error-container" data-design-text-token="label-sm">Connection Failed · HTTP 503 Upstream Timeout</span>
+                  <span class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">Verify endpoint TLS certificate or secret reference permissions.</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                <button type="button" onclick="toggleConnTest()" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">network_check</span>
+                  <span data-design-text-token="label-md">Test Connection</span>
+                </button>
+                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Save Application</span>
+                </button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Disconnect Confirmation Modal -->
+  <div id="disconnect-modal" hidden class="fixed inset-0 z-50 bg-inverse-surface/40 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="disconnect-title">
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+      <div class="flex items-center gap-gutter-sm text-error">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+        <h3 id="disconnect-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Disconnect Application</h3>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Are you sure you want to disconnect <strong id="disconnect-app-name" class="text-on-surface">this application</strong>? Scheduled release gates targeting this endpoint will pause until reconnected.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" onclick="closeDisconnect()" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md" data-design-text-token="label-md">Cancel</button>
+        <button type="button" onclick="closeDisconnect()" class="px-gutter-md py-gutter-sm rounded bg-error text-on-error border border-error font-label text-label-md" data-design-text-token="label-md">Disconnect Endpoint</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function filterApps(type, btn) {
+      document.querySelectorAll('.app-filter').forEach(function (el) {
+        el.className = 'app-filter px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+      });
+      btn.className = 'app-filter px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+      document.querySelectorAll('.app-row').forEach(function (row) {
+        row.hidden = (type !== 'all' && row.getAttribute('data-type') !== type);
+      });
+    }
+    function searchApps() {
+      var q = document.getElementById('app-search').value.toLowerCase();
+      document.querySelectorAll('.app-row').forEach(function (row) {
+        row.hidden = (q && row.textContent.toLowerCase().indexOf(q) === -1);
+      });
+    }
+    function loadAppIntoForm(name, type, url, auth) {
+      document.getElementById('app-name-input').value = name;
+      document.getElementById('app-type-select').value = type;
+      document.getElementById('app-url-input').value = url;
+      document.getElementById('app-auth-select').value = auth;
+    }
+    function focusConnectForm() {
+      document.getElementById('app-name-input').focus();
+    }
+    var connToggle = false;
+    function toggleConnTest() {
+      connToggle = !connToggle;
+      document.getElementById('conn-status-success').hidden = connToggle;
+      document.getElementById('conn-status-error').hidden = !connToggle;
+    }
+    function confirmDisconnect(name) {
+      document.getElementById('disconnect-app-name').textContent = name;
+      document.getElementById('disconnect-modal').hidden = false;
+    }
+    function closeDisconnect() {
+      document.getElementById('disconnect-modal').hidden = true;
+    }
+  </script>
+
+
+</body></html>

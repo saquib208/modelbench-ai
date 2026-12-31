@@ -47,13 +47,35 @@ def test_migration_upgrade_matches_orm_metadata(tmp_path: Path) -> None:
                 "SELECT name FROM sqlite_master WHERE type = 'table'"
             ).fetchall()
         }
-        assert "models" in table_names
-        assert "datasets" in table_names
-        assert "dataset_versions" in table_names
-        assert "test_cases" in table_names
-        assert "experiments" in table_names
-        assert "experiment_targets" in table_names
-        assert "executions" in table_names
+        for table_name in (
+            "models",
+            "datasets",
+            "dataset_versions",
+            "test_cases",
+            "experiments",
+            "experiment_targets",
+            "executions",
+            "applications",
+            "trace_records",
+            "test_suites",
+            "test_suite_versions",
+            "evaluator_configs",
+            "evaluations",
+            "human_reviews",
+            "reports",
+            "release_gates",
+            "security_findings",
+            "workspace_settings",
+            "api_keys",
+            "audit_logs",
+            "workflow_runs",
+            "workflow_events",
+            "users",
+            "user_sessions",
+            "access_requests",
+            "password_reset_tokens",
+        ):
+            assert table_name in table_names
         assert ALEMBIC_VERSION_TABLE in table_names
 
         for table in Base.metadata.sorted_tables:
@@ -61,7 +83,7 @@ def test_migration_upgrade_matches_orm_metadata(tmp_path: Path) -> None:
             migrated_columns = _table_columns(connection, table.name)
             assert migrated_columns == {column.name for column in table.columns}
         version = connection.execute("SELECT version_num FROM alembic_version").fetchone()
-        assert version == ("0001_initial_schema",)
+        assert version == ("0005_access_requests",)
     finally:
         connection.close()
 
@@ -115,6 +137,81 @@ def test_postgresql_offline_sql_generation() -> None:
     assert "JSON" in sql
     assert "CREATE INDEX ix_executions_experiment_id" in sql
     assert "0001_initial_schema" in sql
+    assert "0002_full_platform" in sql
+    assert "CREATE TABLE applications" in sql
+    assert "CREATE TABLE evaluations" in sql
+    assert "CREATE TABLE workflow_runs" in sql
+
+
+def test_local_auth_migration_rewrites_legacy_scopes(tmp_path: Path) -> None:
+    database_file = tmp_path / "local_auth.db"
+    url = f"sqlite+aiosqlite:///{database_file}"
+    upgrade = _run_alembic("-x", f"url={url}", "upgrade", "0003_suite_versions")
+    assert upgrade.returncode == 0, upgrade.stderr
+
+    connection = sqlite3.connect(database_file)
+    try:
+        connection.execute(
+            "INSERT INTO api_keys (id, name, prefix, key_hash, scope, created_at) "
+            "VALUES ('k1', 'CI', 'mbk_123456', ?, 'CI/CD', '2026-01-01')",
+            ("a" * 64,),
+        )
+        connection.execute(
+            "INSERT INTO api_keys (id, name, prefix, key_hash, scope, created_at) "
+            "VALUES ('k2', 'Legacy', 'mbk_654321', ?, 'Workspace', '2026-01-01')",
+            ("b" * 64,),
+        )
+        connection.execute(
+            "INSERT INTO api_keys (id, name, prefix, key_hash, scope, created_at) "
+            "VALUES ('k3', 'Read', 'mbk_111111', ?, 'Read Only', '2026-01-01')",
+            ("c" * 64,),
+        )
+        connection.commit()
+    finally:
+        connection.close()
+
+    upgrade = _run_alembic("-x", f"url={url}", "upgrade", "0004_local_auth")
+    assert upgrade.returncode == 0, upgrade.stderr
+
+    connection = sqlite3.connect(database_file)
+    try:
+        rows = dict(
+            connection.execute("SELECT id, scope || ':' || is_legacy FROM api_keys").fetchall()
+        )
+        tables = {
+            str(row[0])
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            ).fetchall()
+        }
+    finally:
+        connection.close()
+
+    assert rows == {
+        "k1": "qa_engineer:1",
+        "k2": "admin:1",
+        "k3": "viewer:1",
+    }
+    assert {"users", "user_sessions"} <= tables
+
+    downgrade = _run_alembic("-x", f"url={url}", "downgrade", "0003_suite_versions")
+    assert downgrade.returncode == 0, downgrade.stderr
+    connection = sqlite3.connect(database_file)
+    try:
+        tables = {
+            str(row[0])
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            ).fetchall()
+        }
+        columns = _table_columns(connection, "api_keys")
+    finally:
+        connection.close()
+    assert "users" not in tables
+    assert "user_sessions" not in tables
+    assert "access_requests" not in tables
+    assert "password_reset_tokens" not in tables
+    assert "is_legacy" not in columns
 
 
 def test_alembic_uses_modelbench_database_url_environment(tmp_path: Path) -> None:

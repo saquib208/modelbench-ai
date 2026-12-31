@@ -1,0 +1,100 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-modelbench}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-modelbench}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - modelbench_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-modelbench} -d ${POSTGRES_DB:-modelbench}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      MODELBENCH_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-modelbench}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-modelbench}
+      MODELBENCH_ENVIRONMENT: ${MODELBENCH_ENVIRONMENT:-production}
+      MODELBENCH_LOG_JSON: "true"
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      MODELBENCH_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-modelbench}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-modelbench}
+      MODELBENCH_ENVIRONMENT: ${MODELBENCH_ENVIRONMENT:-production}
+      MODELBENCH_LOG_JSON: "true"
+      MODELBENCH_CORS_ORIGINS: ${MODELBENCH_CORS_ORIGINS:-["http://localhost:3000"]}
+      MODELBENCH_API_AUTH_TOKEN: ${MODELBENCH_API_AUTH_TOKEN:-}
+      MODELBENCH_PROXY_SHARED_SECRET: ${MODELBENCH_PROXY_SHARED_SECRET:-}
+      MODELBENCH_REQUIRE_AUTH: ${MODELBENCH_REQUIRE_AUTH:-true}
+      MODELBENCH_EXPOSE_DOCS: ${MODELBENCH_EXPOSE_DOCS:-false}
+      MODELBENCH_RATE_LIMIT_PER_MINUTE: ${MODELBENCH_RATE_LIMIT_PER_MINUTE:-120}
+      MODELBENCH_ALLOWED_ENDPOINT_HOSTS: ${MODELBENCH_ALLOWED_ENDPOINT_HOSTS:-[]}
+      MODELBENCH_ALLOW_PRIVATE_ENDPOINTS: ${MODELBENCH_ALLOW_PRIVATE_ENDPOINTS:-false}
+      MODELBENCH_AUTH_MODE: ${MODELBENCH_AUTH_MODE:-local}
+      MODELBENCH_SESSION_IDLE_HOURS: ${MODELBENCH_SESSION_IDLE_HOURS:-12}
+      MODELBENCH_SESSION_ABSOLUTE_DAYS: ${MODELBENCH_SESSION_ABSOLUTE_DAYS:-7}
+      MODELBENCH_COOKIE_SECURE: ${MODELBENCH_COOKIE_SECURE:-true}
+      MODELBENCH_ADMIN_EMAIL: ${MODELBENCH_ADMIN_EMAIL:-}
+      MODELBENCH_ADMIN_PASSWORD: ${MODELBENCH_ADMIN_PASSWORD:-}
+      MODELBENCH_DEMO_VIEWER_EMAIL: ${MODELBENCH_DEMO_VIEWER_EMAIL:-${DEMO_VIEWER_EMAIL:-demo-viewer@modelbench.local}}
+      MODELBENCH_DEMO_VIEWER_PASSWORD: ${MODELBENCH_DEMO_VIEWER_PASSWORD:-${DEMO_VIEWER_PASSWORD:-}}
+      MODELBENCH_SLACK_ACCESS_REQUEST_WEBHOOK_URL: ${MODELBENCH_SLACK_ACCESS_REQUEST_WEBHOOK_URL:-${SLACK_ACCESS_REQUEST_WEBHOOK_URL:-}}
+      MODELBENCH_RESEND_API_KEY: ${MODELBENCH_RESEND_API_KEY:-${RESEND_API_KEY:-}}
+      MODELBENCH_ACCESS_REQUEST_FROM_EMAIL: ${MODELBENCH_ACCESS_REQUEST_FROM_EMAIL:-${DEFAULT_FROM_EMAIL:-ModelBench AI <no-reply@modelbench.local>}}
+      MODELBENCH_PUBLIC_APP_URL: ${MODELBENCH_PUBLIC_APP_URL:-http://localhost:3000}
+      MODELBENCH_PASSWORD_RESET_EXPIRY_HOURS: ${MODELBENCH_PASSWORD_RESET_EXPIRY_HOURS:-24}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      MODELBENCH_API_ORIGIN: http://backend:8000
+      MODELBENCH_PROXY_SHARED_SECRET: ${MODELBENCH_PROXY_SHARED_SECRET:-}
+      # Browser auth uses session cookies forwarded by the Next.js proxy.
+      # The shared MODELBENCH_API_AUTH_TOKEN stays on the backend for automation calls.
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  modelbench_pg:

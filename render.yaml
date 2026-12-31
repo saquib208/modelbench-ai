@@ -1,0 +1,67 @@
+# Render Blueprint (free plan) for the ModelBench AI FastAPI backend.
+#
+# Free architecture:
+#   - Backend: this Render Free web service (Docker, auto-migrates on boot)
+#   - Database: Neon Free PostgreSQL (set MODELBENCH_DATABASE_URL below)
+#   - Frontend: Vercel (root directory: frontend)
+#
+# See docs/operations/free-deployment.md for the full step-by-step guide.
+services:
+  - type: web
+    name: modelbench-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/ready
+    autoDeployTrigger: commit
+    envVars:
+      - key: MODELBENCH_ENVIRONMENT
+        value: production
+      - key: MODELBENCH_AUTH_MODE
+        value: local
+      - key: MODELBENCH_COOKIE_SECURE
+        value: "true"
+      - key: MODELBENCH_REQUIRE_AUTH
+        value: "true"
+      - key: MODELBENCH_EXPOSE_DOCS
+        value: "false"
+      - key: MODELBENCH_LOG_JSON
+        value: "true"
+      - key: MODELBENCH_RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: MODELBENCH_PASSWORD_RESET_EXPIRY_HOURS
+        value: "24"
+      - key: MODELBENCH_ALLOW_PRIVATE_ENDPOINTS
+        value: "false"
+      # Neon Free direct connection string (postgresql://...?sslmode=require).
+      # The app normalizes it to asyncpg + ssl=require automatically.
+      - key: MODELBENCH_DATABASE_URL
+        sync: false
+      # Set after the Vercel frontend is deployed, e.g.
+      # https://modelbench.vercel.app and ["https://modelbench.vercel.app"]
+      - key: MODELBENCH_PUBLIC_APP_URL
+        sync: false
+      - key: MODELBENCH_CORS_ORIGINS
+        sync: false
+      # Shared service/automation token (admin). Keep secret.
+      - key: MODELBENCH_API_AUTH_TOKEN
+        generateValue: true
+      # Copy this same value to Vercel as MODELBENCH_PROXY_SHARED_SECRET.
+      - key: MODELBENCH_PROXY_SHARED_SECRET
+        generateValue: true
+      # Slack request-access notifications (reuse the QualityHub webhook).
+      - key: MODELBENCH_SLACK_ACCESS_REQUEST_WEBHOOK_URL
+        sync: false
+      # Resend email delivery (optional; copyable link fallback still works).
+      - key: MODELBENCH_RESEND_API_KEY
+        sync: false
+      - key: MODELBENCH_ACCESS_REQUEST_FROM_EMAIL
+        value: "ModelBench AI <noreply@olivecv.com>"
+      # Optional: only enable the public read-only demo against sample data.
+      # Leave unset/blank on a real production workspace (viewer reads all data).
+      # - key: MODELBENCH_DEMO_VIEWER_EMAIL
+      #   value: demo-viewer@example.com
+      # - key: MODELBENCH_DEMO_VIEWER_PASSWORD
+      #   sync: false

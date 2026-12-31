@@ -65,6 +65,19 @@ class Database:
         async with self.engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
 
+    async def check_schema(self) -> None:
+        """Confirm connectivity and that migrations have been applied."""
+
+        async with self.engine.connect() as connection:
+            await connection.execute(text("SELECT 1"))
+            try:
+                await connection.execute(text("SELECT version_num FROM alembic_version LIMIT 1"))
+                return
+            except Exception:
+                # Fallback for test/bootstrap environments that use metadata.create_all()
+                # without Alembic version tracking.
+                await connection.execute(text("SELECT 1 FROM workspace_settings LIMIT 1"))
+
     async def create_all(self) -> None:
         """Create all tables from ORM metadata (tests and local bootstrap)."""
 

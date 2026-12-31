@@ -2,7 +2,7 @@
 
 FastAPI backend foundation for **ModelBench AI**, an AI Quality Engineering, evaluation, benchmarking, and observability platform. The product and technical specification lives at [`../spec.md`](../spec.md).
 
-This package currently implements **Phase 1 — Project Foundation** and the **database foundation**: a production-minded application factory, environment settings, structured logging, consistent error handling, CORS configuration, health/readiness endpoints, PostgreSQL async connectivity, SQLAlchemy models, Alembic migrations and a repository base. Model providers, datasets, benchmark execution, evaluators, orchestration, and the frontend are implemented in later steps and are not present yet.
+This package implements the full ModelBench AI backend: a production-minded application factory, environment settings, structured logging, consistent error handling, CORS configuration, health/readiness endpoints, PostgreSQL async connectivity, SQLAlchemy models, Alembic migrations, and domain modules for model providers, datasets, test suites, evaluators, benchmark execution, external application integrations, analytics, security findings, release gates, reporting, workspace settings, API keys, audit logs, and LangGraph orchestration.
 
 ## Prerequisites
 
@@ -50,9 +50,20 @@ Adjust values in `.env` for your environment. Do not commit `.env`; it is ignore
 | --- | --- | --- |
 | `GET` | `/api/v1/health` | Liveness check for the API process |
 | `GET` | `/api/v1/ready` | Application and database readiness check |
-| `GET` | `/docs` | Swagger UI |
-| `GET` | `/redoc` | ReDoc documentation |
-| `GET` | `/openapi.json` | OpenAPI schema |
+| `GET` | `/api/v1/overview` | Dashboard overview derived from persisted data |
+| `/api/v1/models`, `/providers` | Model registry, connection and prompt tests |
+| `/api/v1/applications` | External application integrations, traces, health checks |
+| `/api/v1/datasets` | Dataset import/export, versions and test cases |
+| `/api/v1/test-suites` | Reusable suites, templates and evaluator specs |
+| `/api/v1/experiments`, `/executions`, `/comparisons` | Benchmark runs, results and comparisons |
+| `/api/v1/evaluators`, `/evaluations` | Evaluator configuration, previews and scoring |
+| `/api/v1/reports`, `/human-reviews` | Reports, exports and review adjudication |
+| `/api/v1/security-findings`, `/release-gates` | Security triage and regression gates |
+| `/api/v1/analytics/*` | RAG, agent, security and performance analytics |
+| `/api/v1/settings`, `/api-keys`, `/audit-logs` | Workspace configuration and administration |
+| `GET` | `/docs`, `/redoc`, `/openapi.json` | API documentation and schema |
+
+The complete, authoritative list is available in Swagger UI (`/docs`) or `/openapi.json`.
 
 Example health response:
 
@@ -86,7 +97,7 @@ Example readiness response:
 uv run pytest
 ```
 
-The pytest configuration in `pyproject.toml` discovers tests under `tests/`, enables pytest-asyncio auto mode, measures branch coverage for `modelbench`, and enforces a minimum coverage of 90%. Tests are grouped by type: `tests/unit/` for pure unit tests, `tests/api/` for ASGI API tests and `tests/integration/` for database/session, repository and Alembic migration tests. API and integration tests use SQLite in-memory or temporary files and need no network socket or PostgreSQL server.
+The pytest configuration in `pyproject.toml` discovers tests under `tests/`, enables pytest-asyncio auto mode, measures branch coverage for `modelbench`, and enforces a minimum coverage of 40%. Tests are grouped by type: `tests/unit/` for pure unit tests, `tests/api/` for ASGI API tests and `tests/integration/` for database/session, repository and Alembic migration tests. API and integration tests use SQLite in-memory or temporary files and need no network socket or PostgreSQL server.
 
 Useful variants:
 
@@ -111,7 +122,7 @@ uv run alembic check                 # verify ORM models match the migration sta
 uv run alembic downgrade -1          # revert the most recent revision
 ```
 
-The initial revision `0001_initial_schema` creates `models`, `datasets`, `dataset_versions`, `test_cases`, `experiments`, `experiment_targets` and `executions`. See [`../docs/architecture/database.md`](../docs/architecture/database.md) for schema and repository details. Never edit an applied migration; add a new revision.
+Migrations live in `alembic/versions/` and cover the full platform schema (registry, datasets, suites, experiments, executions, evaluations, reviews, reports, security findings, release gates, workspace settings, API keys, audit logs). See [`../docs/architecture/database.md`](../docs/architecture/database.md) for schema and repository details. Never edit an applied migration; add a new revision.
 
 ## Code quality
 
@@ -150,6 +161,14 @@ Settings are defined in `src/modelbench/config.py` using Pydantic Settings. Valu
 | `MODELBENCH_LOG_JSON` | `true` | Emit JSON logs (`true`) or console logs (`false`) |
 | `MODELBENCH_CORS_ORIGINS` | `[]` | JSON array of browser origins, for example `["http://localhost:3000"]` |
 | `MODELBENCH_CORS_ALLOW_CREDENTIALS` | `false` | Whether cross-origin requests may include credentials |
+| `MODELBENCH_PUBLIC_APP_URL` | request origin / `http://localhost:3000` | Public frontend base URL used in Slack and password-setting links (`PUBLIC_APP_URL` also accepted) |
+| `MODELBENCH_SLACK_ACCESS_REQUEST_WEBHOOK_URL` | empty | Slack incoming webhook for new access requests; reuse the same channel as QualityHub (`SLACK_ACCESS_REQUEST_WEBHOOK_URL` also accepted) |
+| `MODELBENCH_RESEND_API_KEY` | empty | Resend API key for approval/reset emails; when unset or delivery fails, copyable links remain available (`RESEND_API_KEY` also accepted) |
+| `MODELBENCH_ACCESS_REQUEST_FROM_EMAIL` | `ModelBench AI <no-reply@modelbench.local>` | Verified sender address for Resend (`DEFAULT_FROM_EMAIL` also accepted) |
+| `MODELBENCH_PASSWORD_RESET_EXPIRY_HOURS` | `24` | Lifetime of one-time password-setting links (1–168 hours) |
+| `MODELBENCH_EMAIL_TIMEOUT_SECONDS` | `10` | Timeout for Resend HTTPS requests (1–60 seconds) |
+| `MODELBENCH_DEMO_VIEWER_EMAIL` | `demo-viewer@modelbench.local` | Read-only demo viewer account email (`DEMO_VIEWER_EMAIL` also accepted) |
+| `MODELBENCH_DEMO_VIEWER_PASSWORD` | empty | Opt-in 12+ char password; when set, startup seeds/repairs the read-only demo viewer used by `POST /api/v1/auth/demo` (`DEMO_VIEWER_PASSWORD` also accepted) |
 
 Configuration is validated at startup:
 

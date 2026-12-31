@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --dev --frozen
+      - name: Ruff
+        run: uv run ruff check src tests
+      - name: Format
+        run: uv run ruff format --check src tests
+      - name: Mypy
+        run: uv run mypy
+      - name: Tests
+        run: uv run pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose config
+        run: docker compose config
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t modelbench-backend:ci .
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile -t modelbench-frontend:ci .
+      - name: Smoke test backend image
+        run: |
+          docker run --rm --entrypoint python modelbench-backend:ci - <<'PY'
+          import fastapi
+          import modelbench.main
+          import sqlalchemy
+          print("fastapi", fastapi.__version__, "sqlalchemy", sqlalchemy.__version__)
+          PY
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build

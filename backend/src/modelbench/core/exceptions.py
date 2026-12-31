@@ -80,7 +80,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     )
 
 
-async def app_error_handler(_request: Request, exc: Exception) -> JSONResponse:
+async def app_error_handler(request: Request, exc: Exception) -> JSONResponse:
     """Convert known application errors into the consistent error schema."""
 
     error = cast(AppError, exc)
@@ -91,12 +91,22 @@ async def app_error_handler(_request: Request, exc: Exception) -> JSONResponse:
             status_code=error.status_code,
             exc_info=(type(error), error, error.__traceback__),
         )
-    return _error_response(
+    response = _error_response(
         status_code=error.status_code,
         code=error.code,
         message=error.message,
         details=error.details,
     )
+    if getattr(request.state, "clear_session_cookie", False):
+        settings = getattr(request.app.state, "settings", None)
+        response.delete_cookie(
+            key="mb_session",
+            path="/",
+            httponly=True,
+            samesite="lax",
+            secure=bool(getattr(settings, "cookie_secure", False)),
+        )
+    return response
 
 
 async def http_exception_handler(_request: Request, exc: Exception) -> JSONResponse:

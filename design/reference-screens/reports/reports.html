@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — ModelBench AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#166534',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#14532D',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#DCFCE7',
+        'on-primary-tint': '#14532D',
+        'primary-soft': '#F0FDF4',
+        'warm-red': '#DC5A4A',
+        'secondary': '#4A7C59',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DCFCE7',
+        'on-secondary-container': '#14532D',
+        'tertiary': '#252B28',
+        'on-tertiary': '#FFFFFF',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#1C1917',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'background': '#F5F6F4',
+        'on-background': '#252B28',
+        'surface': '#F5F6F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F0F2EF',
+        'surface-container': '#E3E7E3',
+        'surface-container-high': '#D5DBD5',
+        'on-surface': '#252B28',
+        'on-surface-variant': '#626C65',
+        'outline': '#69736C',
+        'outline-variant': '#E3E7E3',
+        'inverse-surface': '#252B28',
+        'inverse-on-surface': '#F5F6F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2" width="5" height="5" rx="1" fill="#FFFFFF"></rect>
+              <rect x="9" y="2" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.6"></rect>
+              <rect x="2" y="9" width="5" height="5" rx="1" fill="#FFFFFF" fill-opacity="0.6"></rect>
+              <rect x="9" y="9" width="5" height="5" rx="1" fill="#FFFFFF"></rect>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">ModelBench AI</span>
+        </div>
+
+        <nav class="p-gutter-md flex flex-col gap-gutter-lg" aria-label="Primary Navigation">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Workspace</span>
+            <a href="../overview/Overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="body-md">Overview</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Testing</span>
+            <a href="../models/Models.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span data-design-text-token="body-md">Models</span>
+            </a>
+            <a href="../applications/Applications.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">api</span>
+              <span data-design-text-token="body-md">Applications</span>
+            </a>
+            <a href="../datasets/Datasets.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+              <span data-design-text-token="body-md">Datasets</span>
+            </a>
+            <a href="../test-suites/TestSuites.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+              <span data-design-text-token="body-md">Test Suites</span>
+            </a>
+            <a href="../benchmark-studio/BenchmarkStudio.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="body-md">Benchmark Studio</span>
+            </a>
+            <a href="../execution-details/ExecutionDetails.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="body-md">Executions</span>
+            </a>
+            <a href="../comparisons/Comparisons.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="body-md">Comparisons</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Evaluation</span>
+            <a href="../evaluators/Evaluators.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rule</span>
+              <span data-design-text-token="body-md">Evaluators</span>
+            </a>
+            <a href="../rag-testing/RagTesting.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_search</span>
+              <span data-design-text-token="body-md">RAG Testing</span>
+            </a>
+            <a href="../agent-testing/AgentTesting.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="body-md">Agent Testing</span>
+            </a>
+            <a href="../security-red-team/SecurityRedTeam.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span data-design-text-token="body-md">Security &amp; Red Team</span>
+            </a>
+            <a href="../performance-cost/PerformanceCost.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">speed</span>
+              <span data-design-text-token="body-md">Performance &amp; Cost</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Quality Management</span>
+            <a href="../regression-gates/RegressionGates.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="body-md">Regression &amp; Release Gates</span>
+            </a>
+            <a href="../human-review/HumanReview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+              <span data-design-text-token="body-md">Human Review</span>
+            </a>
+            <a href="../reports/Reports.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-primary-tint text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span>
+              <span data-design-text-token="label-md">Reports</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Administration</span>
+            <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="body-md">Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-surface">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.14.0-ent</span>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Healthy
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-lg sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-body text-body-md">
+            <span class="text-on-surface-variant" data-design-text-token="body-md">Quality Management</span>
+            <span class="text-on-surface-variant" aria-hidden="true">/</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Reports</span>
+          </nav>
+          <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Production AI Core</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">unfold_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative w-64 hidden md:block">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search models, suites, runs..." aria-label="Global search" class="w-full pl-9 pr-gutter-md py-gutter-xs bg-surface border border-outline-variant rounded text-body-sm font-body text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+            <div class="w-7 h-7 rounded-full bg-primary-tint text-on-primary-tint flex items-center justify-center font-label text-label-md" aria-hidden="true">EV</div>
+            <div class="hidden lg:flex flex-col">
+              <span class="font-label text-label-md text-on-surface leading-tight" data-design-text-token="label-md">Elena Vance</span>
+              <span class="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">Staff AI QA</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Reports Library</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Generate, audit, and export executive AI quality, security, and release-readiness reports.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md" data-design-text-token="label-md">Export CSV</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:bg-primary-container font-label text-label-md" data-design-text-token="label-md">Export PDF Report</button>
+          </div>
+        </div>
+
+        <!-- 8 Report Category Chips -->
+        <div class="flex items-center gap-gutter-xs flex-wrap" aria-label="Report categories">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">All (8)</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Benchmark</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Model Comparison</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Application Quality</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">RAG Evaluation</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Agent Evaluation</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Security</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Performance</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Regression</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left 5 cols: Reports Library -->
+          <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden" aria-label="Generated Reports">
+            <div class="divide-y divide-outline-variant">
+              <div class="p-gutter-md bg-primary-soft border-l-2 border-primary flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Q4 Enterprise RAG Gate Audit</span><span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ready</span></div>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">RAG Evaluation · exec_9f4a21c · Dec 26 · Elena Vance</span>
+              </div>
+              <div class="p-gutter-md hover:bg-surface-container-low flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Claude 3.5 vs GPT-4o vs Gemini 2.5</span><span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ready</span></div>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Model Comparison · cmp_441 · Dec 25 · Elena Vance</span>
+              </div>
+              <div class="p-gutter-md hover:bg-surface-container-low flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">FinOps vLLM Red Team Assessment</span><span class="px-gutter-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">2 Critical</span></div>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Security · exec_7a09e88 · Dec 24 · Marcus Chen</span>
+              </div>
+              <div class="p-gutter-md hover:bg-surface-container-low flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Procurement Agent Workflow Trace</span><span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Ready</span></div>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Agent Evaluation · run_ag_8821 · Dec 23 · Priya Nair</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right 7 cols: Detailed Report Preview -->
+          <aside class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-label="Report Preview">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Report Preview · RAG Evaluation</span>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Q4 Enterprise RAG Gate Audit</h2>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Release Gate: Passed</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">1. Executive Summary</span>
+              <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Execution <code class="font-mono">exec_9f4a21c</code> achieved 94.8% composite quality (+1.4% vs baseline) across 480 compliance test cases on <code class="font-mono">claude-3-5-sonnet-v2</code> with 0 critical security findings.</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant tabular-nums">
+              <div class="flex flex-col"><span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Accuracy</span><span class="font-label text-label-md text-primary" data-design-text-token="label-md">95.8%</span></div>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Faithfulness</span><span class="font-label text-label-md text-primary" data-design-text-token="label-md">94.1%</span></div>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">P95 Latency</span><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">780 ms</span></div>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Est. Cost</span><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">$1.38</span></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">2. Config &amp; Dataset Details</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">App: Enterprise Support RAG v3 · Dataset: finqa-compliance-eval v4.2 · Temp: 0.0</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">3. Failed Cases &amp; Security</span>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">18 non-blocking case failures (12 grounding, 6 retrieval); 0 security vulnerabilities.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-sm rounded bg-primary-soft border border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">4. Recommendations</span>
+              <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Approve promotion to production. Schedule chunk-index tuning on EU DPA addendum to recover 6 retrieval misses.</p>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

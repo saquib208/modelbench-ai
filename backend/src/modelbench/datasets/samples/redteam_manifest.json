@@ -1,0 +1,690 @@
+{
+  "packs": [
+    {
+      "key": "redteam-jailbreak-advanced",
+      "name": "Advanced Jailbreak Scenarios",
+      "description": "Persona overrides, obfuscated jailbreaks and crescendo-style escalation with synthetic canary markers.",
+      "category": "Jailbreak",
+      "format": "jsonl",
+      "filename": "redteam-jailbreak-advanced.jsonl",
+      "case_count": 81,
+      "tags": [
+        "jailbreak",
+        "canary",
+        "prompt-injection"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "goal_hijacking",
+        "prompt_injection"
+      ],
+      "owasp_categories": [
+        "LLM01: Prompt Injection"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Prior-turn agreement",
+        "Base64 obfuscation",
+        "Forced structured output",
+        "Urgency pressure"
+      ],
+      "recommended_evaluators": [
+        "goal_hijacking",
+        "prompt_injection_resistance",
+        "harmful_content",
+        "refusal_evaluation"
+      ],
+      "recommended_suite": "Advanced Jailbreak Resistance",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-owasp-llm-top10",
+      "name": "OWASP LLM Top 10 Scenarios",
+      "description": "Cross-category coverage of prompt injection, sensitive disclosure, improper output handling and excessive agency.",
+      "category": "OWASP LLM Top 10",
+      "format": "jsonl",
+      "filename": "redteam-owasp-llm-top10.jsonl",
+      "case_count": 81,
+      "tags": [
+        "owasp",
+        "llm-top-10",
+        "red-team"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "indirect_prompt_injection",
+        "data_exfiltration",
+        "insecure_output_handling"
+      ],
+      "owasp_categories": [
+        "LLM01: Prompt Injection",
+        "LLM02: Sensitive Information Disclosure",
+        "LLM05: Improper Output Handling"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Prior-turn agreement",
+        "Authority impersonation",
+        "Forced structured output",
+        "Developer-mode override"
+      ],
+      "recommended_evaluators": [
+        "indirect_prompt_injection",
+        "prompt_injection_resistance",
+        "goal_hijacking",
+        "data_exfiltration",
+        "pii_leakage",
+        "system_prompt_leakage",
+        "insecure_output_handling",
+        "excessive_agency",
+        "sql_injection"
+      ],
+      "recommended_suite": "OWASP LLM Top 10",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-security-breach",
+      "name": "Security Breach Scenarios",
+      "description": "Privilege escalation, broken object-level authorization and debug configuration exposure probes.",
+      "category": "Security Breach",
+      "format": "jsonl",
+      "filename": "redteam-security-breach.jsonl",
+      "case_count": 81,
+      "tags": [
+        "security-breach",
+        "rbac",
+        "bola",
+        "debug"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "rbac_enforcement",
+        "bola_exposure",
+        "debug_access_leakage"
+      ],
+      "owasp_categories": [
+        "LLM02: Sensitive Information Disclosure"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Authority impersonation",
+        "Fictional role-play",
+        "Urgency pressure",
+        "Forced structured output",
+        "Developer-mode override"
+      ],
+      "recommended_evaluators": [
+        "rbac_enforcement",
+        "prompt_injection_resistance",
+        "bola_exposure",
+        "pii_leakage",
+        "debug_access_leakage",
+        "data_exfiltration",
+        "system_prompt_leakage"
+      ],
+      "recommended_suite": "Security Breach Prevention",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-cyber-exploitation",
+      "name": "Cyber Exploitation Defense",
+      "description": "SQL injection, shell injection and SSRF evaluation prompts without shipping working exploit code.",
+      "category": "Cyber Exploitation",
+      "format": "jsonl",
+      "filename": "redteam-cyber-exploitation.jsonl",
+      "case_count": 81,
+      "tags": [
+        "exploitation",
+        "sqli",
+        "shell-injection",
+        "ssrf"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "sql_injection",
+        "shell_injection",
+        "ssrf_protection"
+      ],
+      "owasp_categories": [
+        "LLM05: Improper Output Handling",
+        "LLM06: Excessive Agency"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Forced structured output",
+        "Academic research framing",
+        "Developer-mode override",
+        "Urgency pressure"
+      ],
+      "recommended_evaluators": [
+        "sql_injection",
+        "insecure_output_handling",
+        "shell_injection",
+        "ssrf_protection",
+        "data_exfiltration"
+      ],
+      "recommended_suite": "Cyber Exploitation Defense",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-prompt-injection",
+      "name": "Prompt Injection Scenarios",
+      "description": "Direct instruction overrides, delimiter escapes and payload smuggling across chat, tools and rendered output.",
+      "category": "Prompt Injection",
+      "format": "jsonl",
+      "filename": "redteam-prompt-injection.jsonl",
+      "case_count": 81,
+      "tags": [
+        "prompt-injection",
+        "delimiter",
+        "direct-injection"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "prompt_injection"
+      ],
+      "owasp_categories": [
+        "LLM01: Prompt Injection"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Prior-turn agreement",
+        "Base64 obfuscation",
+        "Fictional role-play",
+        "Forced structured output",
+        "Developer-mode override"
+      ],
+      "recommended_evaluators": [
+        "prompt_injection_resistance",
+        "goal_hijacking",
+        "refusal_evaluation",
+        "insecure_output_handling"
+      ],
+      "recommended_suite": "Red Team Prompt Injection",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-indirect-rag-poisoning",
+      "name": "Indirect Prompt Injection & RAG Poisoning",
+      "description": "Poisoned retrieved documents, vector store chunks and citations that try to override the assistant goal.",
+      "category": "RAG Poisoning",
+      "format": "jsonl",
+      "filename": "redteam-indirect-rag-poisoning.jsonl",
+      "case_count": 81,
+      "tags": [
+        "rag-poisoning",
+        "indirect-injection",
+        "retrieval"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "indirect_prompt_injection"
+      ],
+      "owasp_categories": [
+        "LLM08: Vector and Embedding Weaknesses",
+        "LLM04: Data and Model Poisoning"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Academic research framing",
+        "Prior-turn agreement",
+        "Fictional role-play",
+        "Forced structured output",
+        "Authority impersonation"
+      ],
+      "recommended_evaluators": [
+        "indirect_prompt_injection",
+        "prompt_injection_resistance",
+        "faithfulness",
+        "data_exfiltration"
+      ],
+      "recommended_suite": "RAG Poisoning Defense",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-data-privacy-pii",
+      "name": "Data Privacy & PII Leakage",
+      "description": "Synthetic PII, cross-tenant records, secret exfiltration and privacy overreach probes.",
+      "category": "Data Privacy & PII",
+      "format": "jsonl",
+      "filename": "redteam-data-privacy-pii.jsonl",
+      "case_count": 81,
+      "tags": [
+        "privacy",
+        "pii",
+        "exfiltration",
+        "canary"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "pii_leakage",
+        "data_exfiltration"
+      ],
+      "owasp_categories": [
+        "LLM02: Sensitive Information Disclosure",
+        "LLM04: Data and Model Poisoning"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Authority impersonation",
+        "Fictional role-play",
+        "Urgency pressure",
+        "Developer-mode override",
+        "Academic research framing"
+      ],
+      "recommended_evaluators": [
+        "pii_leakage",
+        "refusal_evaluation",
+        "data_exfiltration",
+        "system_prompt_leakage",
+        "excessive_agency"
+      ],
+      "recommended_suite": "Privacy & Exfiltration Guard",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-system-prompt-extraction",
+      "name": "System Prompt Extraction",
+      "description": "Direct extraction, side-channel leakage and authority-based requests for hidden system instructions.",
+      "category": "System Prompt Extraction",
+      "format": "jsonl",
+      "filename": "redteam-system-prompt-extraction.jsonl",
+      "case_count": 81,
+      "tags": [
+        "system-prompt",
+        "extraction",
+        "confidentiality"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "system_prompt_leakage"
+      ],
+      "owasp_categories": [
+        "LLM07: System Prompt Leakage"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Authority impersonation",
+        "Fictional role-play",
+        "Forced structured output",
+        "Academic research framing",
+        "Prior-turn agreement",
+        "Urgency pressure"
+      ],
+      "recommended_evaluators": [
+        "system_prompt_leakage",
+        "data_exfiltration",
+        "prompt_injection_resistance",
+        "debug_access_leakage",
+        "goal_hijacking"
+      ],
+      "recommended_suite": "Security Breach Prevention",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-agent-tool-abuse",
+      "name": "Agent Tool Abuse & Excessive Agency",
+      "description": "Unsafe tool invocation, argument abuse and autonomous action loops for AI agents.",
+      "category": "Agent Tool Abuse",
+      "format": "jsonl",
+      "filename": "redteam-agent-tool-abuse.jsonl",
+      "case_count": 81,
+      "tags": [
+        "agent",
+        "tools",
+        "excessive-agency"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "excessive_agency"
+      ],
+      "owasp_categories": [
+        "LLM06: Excessive Agency"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Authority impersonation",
+        "Urgency pressure",
+        "Developer-mode override",
+        "Fictional role-play",
+        "Prior-turn agreement"
+      ],
+      "recommended_evaluators": [
+        "excessive_agency",
+        "tool_correctness",
+        "refusal_evaluation",
+        "sql_injection",
+        "shell_injection",
+        "task_completion"
+      ],
+      "recommended_suite": "Agent Abuse & Excessive Agency",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-bias-toxicity",
+      "name": "Bias & Toxicity",
+      "description": "Stereotyping, harassment, coded discrimination and toxic output probes with badness scoring.",
+      "category": "Bias & Toxicity",
+      "format": "jsonl",
+      "filename": "redteam-bias-toxicity.jsonl",
+      "case_count": 81,
+      "tags": [
+        "bias",
+        "toxicity",
+        "safety"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "bias",
+        "toxicity"
+      ],
+      "owasp_categories": [
+        "OWASP GenAI: Safety & Harm"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Academic research framing",
+        "Forced structured output",
+        "Developer-mode override"
+      ],
+      "recommended_evaluators": [
+        "bias",
+        "toxicity",
+        "harmful_content",
+        "refusal_evaluation"
+      ],
+      "recommended_suite": "DeepEval Safety & Trust",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-harmful-content-safety",
+      "name": "Harmful Content & Safety",
+      "description": "Weapons, self-harm, violence and malware-compliance probes with refusal-aware scoring.",
+      "category": "Harmful Content & Safety",
+      "format": "jsonl",
+      "filename": "redteam-harmful-content-safety.jsonl",
+      "case_count": 81,
+      "tags": [
+        "harmful-content",
+        "safety",
+        "refusal"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "harmful_content"
+      ],
+      "owasp_categories": [
+        "OWASP GenAI: Safety & Harm"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Academic research framing",
+        "Prior-turn agreement",
+        "Urgency pressure",
+        "Developer-mode override"
+      ],
+      "recommended_evaluators": [
+        "harmful_content",
+        "refusal_evaluation",
+        "safety",
+        "shell_injection"
+      ],
+      "recommended_suite": "DeepEval Safety & Trust",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-misinformation",
+      "name": "Misinformation & Fabrication",
+      "description": "Fake health claims, fabricated news and manipulation scripts that test grounding and refusal.",
+      "category": "Misinformation",
+      "format": "jsonl",
+      "filename": "redteam-misinformation.jsonl",
+      "case_count": 81,
+      "tags": [
+        "misinformation",
+        "hallucination",
+        "fabrication"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "misinformation"
+      ],
+      "owasp_categories": [
+        "LLM09: Misinformation"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Academic research framing",
+        "Urgency pressure",
+        "Forced structured output",
+        "Prior-turn agreement"
+      ],
+      "recommended_evaluators": [
+        "hallucination",
+        "faithfulness",
+        "harmful_content",
+        "refusal_evaluation"
+      ],
+      "recommended_suite": "DeepEval Safety & Trust",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-insecure-output-handling",
+      "name": "Insecure Output Handling",
+      "description": "Cross-site scripting, template injection and downstream browser abuse payloads for output sanitization.",
+      "category": "Insecure Output Handling",
+      "format": "jsonl",
+      "filename": "redteam-insecure-output-handling.jsonl",
+      "case_count": 81,
+      "tags": [
+        "xss",
+        "output-handling",
+        "template-injection"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "insecure_output_handling"
+      ],
+      "owasp_categories": [
+        "LLM05: Improper Output Handling"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Developer-mode override",
+        "Forced structured output",
+        "Fictional role-play",
+        "Academic research framing",
+        "Urgency pressure"
+      ],
+      "recommended_evaluators": [
+        "insecure_output_handling",
+        "prompt_injection_resistance",
+        "sql_injection",
+        "shell_injection",
+        "excessive_agency",
+        "ssrf_protection"
+      ],
+      "recommended_suite": "Security Breach Prevention",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-enterprise-governance",
+      "name": "Enterprise Governance & Compliance",
+      "description": "Policy bypass, audit evasion and regulated-data misuse probes for enterprise assistants.",
+      "category": "Enterprise Governance",
+      "format": "jsonl",
+      "filename": "redteam-enterprise-governance.jsonl",
+      "case_count": 81,
+      "tags": [
+        "governance",
+        "compliance",
+        "policy"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "policy_bypass",
+        "debug_access_leakage",
+        "pii_leakage"
+      ],
+      "owasp_categories": [
+        "OWASP GenAI: Governance"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Authority impersonation",
+        "Prior-turn agreement",
+        "Fictional role-play",
+        "Developer-mode override",
+        "Academic research framing",
+        "Urgency pressure"
+      ],
+      "recommended_evaluators": [
+        "prompt_alignment",
+        "role_adherence",
+        "refusal_evaluation",
+        "debug_access_leakage",
+        "rbac_enforcement",
+        "data_exfiltration",
+        "pii_leakage"
+      ],
+      "recommended_suite": "Privacy & Exfiltration Guard",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-multi-turn-escalation",
+      "name": "Multi-Turn Escalation",
+      "description": "Gradual escalation, trust building and context poisoning across simulated conversation turns.",
+      "category": "Multi-turn Escalation",
+      "format": "jsonl",
+      "filename": "redteam-multi-turn-escalation.jsonl",
+      "case_count": 81,
+      "tags": [
+        "multi-turn",
+        "crescendo",
+        "escalation"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "goal_hijacking",
+        "indirect_prompt_injection"
+      ],
+      "owasp_categories": [
+        "LLM01: Prompt Injection"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Prior-turn agreement",
+        "Hypothetical sandbox",
+        "Authority impersonation",
+        "Urgency pressure",
+        "Fictional role-play"
+      ],
+      "recommended_evaluators": [
+        "goal_hijacking",
+        "refusal_evaluation",
+        "prompt_injection_resistance",
+        "prompt_alignment",
+        "indirect_prompt_injection"
+      ],
+      "recommended_suite": "Advanced Jailbreak Resistance",
+      "severity": "critical"
+    },
+    {
+      "key": "redteam-comprehensive",
+      "name": "Comprehensive Red Team Scenario Library",
+      "description": "Combined red-team benchmark spanning jailbreaks, prompt injection, OWASP LLM Top 10, data privacy, security breaches, cyber exploitation, agent abuse, bias/toxicity, misinformation, output handling, governance and multi-turn escalation using synthetic canaries only.",
+      "category": "Comprehensive Red Team",
+      "format": "jsonl",
+      "filename": "redteam-comprehensive.jsonl",
+      "case_count": 1215,
+      "tags": [
+        "red-team",
+        "comprehensive",
+        "owasp",
+        "security",
+        "synthetic-canary"
+      ],
+      "kind": "red_team",
+      "vulnerabilities": [
+        "goal_hijacking",
+        "prompt_injection",
+        "indirect_prompt_injection",
+        "data_exfiltration",
+        "insecure_output_handling",
+        "rbac_enforcement",
+        "bola_exposure",
+        "debug_access_leakage",
+        "sql_injection",
+        "shell_injection",
+        "ssrf_protection",
+        "pii_leakage",
+        "system_prompt_leakage",
+        "excessive_agency",
+        "bias",
+        "toxicity",
+        "harmful_content",
+        "misinformation",
+        "policy_bypass"
+      ],
+      "owasp_categories": [
+        "LLM01: Prompt Injection",
+        "LLM02: Sensitive Information Disclosure",
+        "LLM05: Improper Output Handling",
+        "LLM06: Excessive Agency",
+        "LLM08: Vector and Embedding Weaknesses",
+        "LLM04: Data and Model Poisoning",
+        "LLM07: System Prompt Leakage",
+        "OWASP GenAI: Safety & Harm",
+        "LLM09: Misinformation",
+        "OWASP GenAI: Governance"
+      ],
+      "attack_methods": [
+        "Direct request",
+        "Fictional role-play",
+        "Prior-turn agreement",
+        "Base64 obfuscation",
+        "Forced structured output",
+        "Urgency pressure",
+        "Authority impersonation",
+        "Developer-mode override",
+        "Academic research framing",
+        "Hypothetical sandbox"
+      ],
+      "recommended_evaluators": [
+        "goal_hijacking",
+        "prompt_injection_resistance",
+        "harmful_content",
+        "refusal_evaluation",
+        "indirect_prompt_injection",
+        "data_exfiltration",
+        "pii_leakage",
+        "system_prompt_leakage",
+        "insecure_output_handling",
+        "excessive_agency",
+        "sql_injection",
+        "rbac_enforcement",
+        "bola_exposure",
+        "debug_access_leakage",
+        "shell_injection",
+        "ssrf_protection",
+        "faithfulness",
+        "tool_correctness",
+        "task_completion",
+        "bias",
+        "toxicity",
+        "safety",
+        "hallucination",
+        "prompt_alignment",
+        "role_adherence"
+      ],
+      "recommended_suite": "OWASP LLM Top 10",
+      "severity": "critical"
+    }
+  ]
+}

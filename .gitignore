@@ -52,3 +52,15 @@ next-env.d.ts
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local tooling
+.impeccable/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Placeholder files (keep only the one required by the Docker build)
+.gitkeep
+!frontend/public/.gitkeep

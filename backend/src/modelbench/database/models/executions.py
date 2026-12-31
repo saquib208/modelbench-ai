@@ -34,6 +34,7 @@ class Experiment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "experiments"
 
     name: Mapped[str] = mapped_column(String(200), nullable=False)
+    code: Mapped[str | None] = mapped_column(String(40), unique=True, index=True, nullable=True)
     description: Mapped[str] = mapped_column(Text, default="", nullable=False)
     experiment_type: Mapped[str] = mapped_column(String(64), default="benchmark", nullable=False)
     status: Mapped[str] = mapped_column(String(32), default="created", nullable=False)
@@ -47,6 +48,7 @@ class Experiment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         nullable=True,
     )
     config: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -56,6 +58,11 @@ class Experiment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         cascade="all, delete-orphan",
     )
     executions: Mapped[list["Execution"]] = relationship(
+        back_populates="experiment",
+        cascade="all, delete-orphan",
+    )
+    evaluations: Mapped[list[Any]] = relationship(
+        "Evaluation",
         back_populates="experiment",
         cascade="all, delete-orphan",
     )
@@ -141,3 +148,8 @@ class Execution(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     experiment: Mapped[Experiment] = relationship(back_populates="executions")
     target: Mapped[ExperimentTarget] = relationship(back_populates="executions")
+    evaluations: Mapped[list[Any]] = relationship(
+        "Evaluation",
+        back_populates="execution",
+        cascade="all, delete-orphan",
+    )

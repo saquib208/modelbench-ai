@@ -50,7 +50,7 @@ async def ready(
     """
 
     try:
-        await database.ping()
+        await database.check_schema()
     except Exception:
         logger.warning("readiness_check_failed", dependency="database", exc_info=True)
         response.status_code = 503
@@ -58,12 +58,12 @@ async def ready(
             status="not_ready",
             application=settings.app_name,
             version=settings.app_version,
-            checks={"application": "ok", "database": "unavailable"},
+            checks={"application": "ok", "database": "unavailable_or_unmigrated"},
         )
 
     return ReadinessResponse(
         status="ready",
         application=settings.app_name,
         version=settings.app_version,
-        checks={"application": "ok", "database": "ok"},
+        checks={"application": "ok", "database": "ok", "migrations": "ok"},
     )

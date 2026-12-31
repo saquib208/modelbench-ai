@@ -35,7 +35,7 @@ async def test_ready_reports_application_and_database_readiness(
         "status": "ready",
         "application": "ModelBench AI",
         "version": "0.1.0",
-        "checks": {"application": "ok", "database": "ok"},
+        "checks": {"application": "ok", "database": "ok", "migrations": "ok"},
     }
 
 
@@ -44,7 +44,7 @@ async def test_ready_returns_503_when_database_is_unavailable(
     client: httpx.AsyncClient,
 ) -> None:
     class _UnavailableDatabase:
-        async def ping(self) -> None:
+        async def check_schema(self) -> None:
             raise ConnectionError("database down")
 
     app.state.database = _UnavailableDatabase()
@@ -56,7 +56,7 @@ async def test_ready_returns_503_when_database_is_unavailable(
         "status": "not_ready",
         "application": "ModelBench AI",
         "version": "0.1.0",
-        "checks": {"application": "ok", "database": "unavailable"},
+        "checks": {"application": "ok", "database": "unavailable_or_unmigrated"},
     }
 
 

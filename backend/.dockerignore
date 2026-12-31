@@ -1,0 +1,14 @@
+.venv
+__pycache__
+*.pyc
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.coverage
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+modelbench.db
