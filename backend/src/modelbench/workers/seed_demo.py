@@ -205,14 +205,14 @@ async def seed_demo(database: Database, settings: Settings) -> dict[str, object]
             target_type="model",
             target_id=gpt.id,
             label=gpt.name,
-            snapshot={"provider_type": gpt.provider_type, "model_name": gpt.model_name},
+            config={"provider_type": gpt.provider_type, "model_name": gpt.model_name},
         )
         t2 = ExperimentTarget(
             experiment_id=experiment.id,
             target_type="model",
             target_id=claude.id,
             label=claude.name,
-            snapshot={"provider_type": claude.provider_type, "model_name": claude.model_name},
+            config={"provider_type": claude.provider_type, "model_name": claude.model_name},
         )
         session.add_all([t1, t2])
         await session.flush()
