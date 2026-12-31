@@ -25,10 +25,11 @@ def _database_url() -> str:
 
     x_args = context.get_x_argument(as_dictionary=True)
     if "url" in x_args:
-        return str(x_args["url"])
+        url = str(x_args["url"])
+        return Settings(_env_file=None, database_url=url).database_url
     environment_url = os.environ.get("MODELBENCH_DATABASE_URL")
     if environment_url:
-        return environment_url
+        return Settings(_env_file=None, database_url=environment_url).database_url
     return Settings().database_url
 
 
