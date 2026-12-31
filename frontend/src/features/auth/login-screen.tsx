@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { BrandMark } from "@/components/layout/brand-mark";
@@ -30,25 +30,20 @@ function normalizeNext(value: string | null): string {
 
 export function LoginScreen() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { ready, authMode, setupRequired, principal, login, setup, refresh } =
     useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [nextPath, setNextPath] = useState("/overview");
-  const [sessionExpired, setSessionExpired] = useState(false);
-  const [showRequest, setShowRequest] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    setNextPath(normalizeNext(params.get("next")));
-    setSessionExpired(params.get("expired") === "1");
-    const requestParam = params.get("request");
-    setShowRequest(requestParam !== null && requestParam !== "0");
-  }, []);
+  const nextPath = normalizeNext(searchParams.get("next"));
+  const sessionExpired = searchParams.get("expired") === "1";
+  const requestParam = searchParams.get("request");
+  const showRequest = requestParam !== null && requestParam !== "0";
 
   useEffect(() => {
     if (ready && principal) {
