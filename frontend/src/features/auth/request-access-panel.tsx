@@ -44,10 +44,9 @@ const REQUEST_FIELDS: (keyof RequestForm)[] = [
 ];
 
 const ROLE_OPTIONS = [
-  { value: "viewer", label: "Viewer (read-only)" },
-  { value: "qa_engineer", label: "QA Engineer (create/edit)" },
-  { value: "security_reviewer", label: "Security Reviewer" },
-  { value: "admin", label: "Admin (approval required)" },
+  { value: "qa_engineer", label: "AI Developer" },
+  { value: "security_reviewer", label: "AI Security Reviewer" },
+  { value: "viewer", label: "AI Automation Expert" },
 ] as const;
 
 export interface RequestAccessPanelProps {
