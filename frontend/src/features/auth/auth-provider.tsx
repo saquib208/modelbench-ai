@@ -77,13 +77,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
+    const timeout = window.setTimeout(() => {
+      if (!cancelled) setReady(true);
+    }, 8000);
     void refresh()
       .catch(() => undefined)
       .finally(() => {
+        window.clearTimeout(timeout);
         if (!cancelled) setReady(true);
       });
     return () => {
       cancelled = true;
+      window.clearTimeout(timeout);
     };
   }, [refresh]);
 
