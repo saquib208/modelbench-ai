@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import type { DatasetRecord, DatasetSampleSummary, TestCaseRecord } from "@/lib/types";
 import { formatDate, titleCase } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { useDetailPanel } from "@/lib/use-detail-panel";
 import {
   Badge,
@@ -92,14 +93,15 @@ export function DatasetsScreen() {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [formatFilter, setFormatFilter] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
   const { data, error, loading, reload } = useApi(
     () =>
       api.datasets.list({
-        search: search || undefined,
+        search: debouncedSearch || undefined,
         category: categoryFilter || undefined,
         format: formatFilter || undefined,
       }),
-    [search, categoryFilter, formatFilter],
+    [debouncedSearch, categoryFilter, formatFilter],
   );
 
   const [showForm, setShowForm] = useState<"import" | "create" | null>(null);
@@ -123,6 +125,7 @@ export function DatasetsScreen() {
   const [cases, setCases] = useState<TestCaseRecord[]>([]);
   const [casesLoading, setCasesLoading] = useState(false);
   const [caseSearch, setCaseSearch] = useState("");
+  const debouncedCaseSearch = useDebouncedValue(caseSearch, 300);
   const [detailTab, setDetailTab] = useState("cases");
 
   const [showEdit, setShowEdit] = useState(false);
@@ -215,7 +218,7 @@ export function DatasetsScreen() {
       try {
         const rows = await api.datasets.cases(selected.id, {
           version_id: selectedVersionId,
-          search: caseSearch || undefined,
+          search: debouncedCaseSearch || undefined,
         });
         if (!cancelled) setCases(Array.isArray(rows) ? rows : []);
       } catch (err) {
@@ -500,7 +503,7 @@ export function DatasetsScreen() {
       await refreshSelected(selected.id);
       const rows = await api.datasets.cases(selected.id, {
         version_id: selectedVersionId,
-        search: caseSearch || undefined,
+        search: debouncedCaseSearch || undefined,
       });
       setCases(Array.isArray(rows) ? rows : []);
       await reload();
@@ -522,7 +525,7 @@ export function DatasetsScreen() {
       await refreshSelected(selected.id);
       const rows = await api.datasets.cases(selected.id, {
         version_id: selectedVersionId,
-        search: caseSearch || undefined,
+        search: debouncedCaseSearch || undefined,
       });
       setCases(Array.isArray(rows) ? rows : []);
       await reload();
@@ -1322,7 +1325,7 @@ export function DatasetsScreen() {
                         <div className="scrollbar-subtle max-h-[28rem] overflow-y-auto overscroll-contain pr-1 xl:max-h-[clamp(12rem,calc(100vh-22rem),32rem)]">
                           <p className="mb-gutter-sm font-body text-body-sm text-on-surface-variant">
                             {cases.length} case{cases.length === 1 ? "" : "s"}
-                            {caseSearch.trim() ? " matching search" : ""} in this version.
+                            {debouncedCaseSearch.trim() ? " matching search" : ""} in this version.
                           </p>
                           <ul className="flex flex-col gap-gutter-sm">
                             {cases.map((testCase) => {

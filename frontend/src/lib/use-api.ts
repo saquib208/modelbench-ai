@@ -8,7 +8,6 @@ export function useApi<T>(loader: () => Promise<T>, deps: unknown[] = []) {
   const [loading, setLoading] = useState(true);
 
   const reload = useCallback(async () => {
-    setLoading(true);
     setError(null);
     try {
       const result = await loader();

@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import type { ModelRecord } from "@/lib/types";
 import { formatDate, formatMs, titleCase } from "@/lib/format";
 import { useApi } from "@/lib/use-api";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 import { useDetailPanel } from "@/lib/use-detail-panel";
 import {
   Badge,
@@ -48,14 +49,15 @@ export function ModelsScreen() {
   const [search, setSearch] = useState("");
   const [providerFilter, setProviderFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const debouncedSearch = useDebouncedValue(search, 300);
   const { data, error, loading, reload } = useApi(
     () =>
       api.models.list({
-        search: search || undefined,
+        search: debouncedSearch || undefined,
         provider: providerFilter || undefined,
         status: statusFilter || undefined,
       }),
-    [search, providerFilter, statusFilter],
+    [debouncedSearch, providerFilter, statusFilter],
   );
 
   const models = useMemo(() => data ?? [], [data]);
